@@ -1,0 +1,72 @@
+﻿namespace Lifting.Core;
+
+public enum WeightUnit { Pounds, Kilos }
+public enum LoadType { None = 0, Total, PerSide, Bodyweight, BodyweightSided }
+
+public enum MuscleGroup {
+
+    Chest,
+    Back,
+    Shoulders,
+    UpperArms,
+    LowerArms,
+    Core,
+    UpperLegs,
+    LowerLegs
+}
+
+public enum Muscle {
+
+    ClavicularHead,
+    SternalHead,
+    CostalHead,
+    PectoralisMinor,
+    SerratusAnterior,
+    ThoracicLats,
+    LumbarLats,
+    UpperTrapezius,
+    MiddleTrapezius,
+    LowerTrapezius,
+    Rhomboids,
+    TeresMajor,
+    RotatorCuff,
+    ErectorSpinae,
+    QuadratusLumborum,
+    AnteriorDeltoid,
+    LateralDeltoid,
+    PosteriorDeltoid,
+    LongBicep,
+    ShortBicep,
+    Brachialis,
+    Brachioradialis,
+    LongTricep,
+    LateralTricep,
+    MedialTricep,
+    WristFlexors,
+    WristExtensors,
+    Pronators,
+    Supinators,
+    UpperAbs,
+    LowerAbs,
+    ExternalObliques,
+    InternalObliques,
+    TransverseAbs,
+    RectusFemoris,
+    VastusLateralis,
+    VastusMedialis,
+    VastusIntermedius,
+    BicepsFemorisLongHead,
+    BicepsFemorisShortHead,
+    Semitendinosus,
+    Semimembranosus,
+    GluteusMaximus,
+    GluteusMedius,
+    GluteusMinimus,
+    HipAbductors,
+    HipAdductor,
+    HipFlexors,
+    MedialCalves,
+    LateralCalves,
+    Soleus,
+    TibialisAnterior
+}

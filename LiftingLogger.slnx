@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Lifting.App/Lifting.App.csproj" />
+    <Project Path="src/Lifting.Core/Lifting.Core.csproj" />
+    <Project Path="src/Lifting.Data/Lifting.Data.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Lifting.Core.Tests/Lifting.Core.Tests.csproj" />
+  </Folder>
+</Solution>

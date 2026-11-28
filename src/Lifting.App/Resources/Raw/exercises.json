@@ -1,0 +1,850 @@
+[
+  {
+    "name": "Barbell Bench Press",
+    "id": "barbell-bench-press",
+    "loadType": "Total",
+    "muscles": {
+      "SternalHead": 100,
+      "CostalHead": 80,
+      "ClavicularHead": 40,
+      "LongTricep": 60,
+      "LateralTricep": 60,
+      "MedialTricep": 60,
+      "AnteriorDeltoid": 50,
+      "SerratusAnterior": 20,
+      "PectoralisMinor": 10,
+      "UpperTrapezius": 5
+    }
+  },
+  {
+    "name": "Incline Barbell Bench Press",
+    "id": "incline-barbell-bench-press",
+    "loadType": "Total",
+    "muscles": {
+      "ClavicularHead": 100,
+      "LongTricep": 50,
+      "LateralTricep": 50,
+      "MedialTricep": 50,
+      "AnteriorDeltoid": 60,
+      "SerratusAnterior": 20,
+      "PectoralisMinor": 10,
+      "UpperTrapezius": 10
+    }
+  },
+  {
+    "name": "Decline Barbell Bench Press",
+    "id": "decline-barbell-bench-press",
+    "loadType": "Total",
+    "muscles": {
+      "CostalHead": 100,
+      "SternalHead": 60,
+      "LongTricep": 50,
+      "LateralTricep": 50,
+      "MedialTricep": 50,
+      "AnteriorDeltoid": 40,
+      "SerratusAnterior": 15,
+      "PectoralisMinor": 5
+    }
+  },
+  {
+    "name": "Flat Dumbbell Bench Press",
+    "id": "flat-dumbbell-bench-press",
+    "loadType": "PerSide",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "SternalHead": 90,
+      "CostalHead": 60,
+      "ClavicularHead": 30,
+      "LongTricep": 50,
+      "LateralTricep": 50,
+      "MedialTricep": 50,
+      "AnteriorDeltoid": 45,
+      "SerratusAnterior": 15,
+      "PectoralisMinor": 5
+    }
+  },
+  {
+    "name": "Incline Dumbbell Bench Press",
+    "id": "incline-dumbbell-bench-press",
+    "loadType": "PerSide",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "ClavicularHead": 100,
+      "LongTricep": 50,
+      "LateralTricep": 50,
+      "MedialTricep": 50,
+      "AnteriorDeltoid": 60,
+      "SerratusAnterior": 20,
+      "PectoralisMinor": 10
+    }
+  },
+  {
+    "name": "Decline Dumbbell Bench Press",
+    "id": "decline-dumbbell-bench-press",
+    "loadType": "PerSide",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "CostalHead": 100,
+      "SternalHead": 60,
+      "LongTricep": 50,
+      "LateralTricep": 50,
+      "MedialTricep": 50,
+      "AnteriorDeltoid": 40
+    }
+  },
+  {
+    "name": "Smith Machine Flat Bench Press",
+    "id": "smith-flat-bench-press",
+    "loadType": "Total",
+    "muscles": {
+      "SternalHead": 100,
+      "CostalHead": 80,
+      "ClavicularHead": 40,
+      "LongTricep": 50,
+      "LateralTricep": 50,
+      "MedialTricep": 50,
+      "AnteriorDeltoid": 45,
+      "SerratusAnterior": 10,
+      "UpperTrapezius": 5
+    }
+  },
+  {
+    "name": "Smith Machine Incline Bench Press",
+    "id": "smith-incline-bench-press",
+    "loadType": "Total",
+    "muscles": {
+      "ClavicularHead": 100,
+      "LongTricep": 50,
+      "LateralTricep": 50,
+      "MedialTricep": 50,
+      "AnteriorDeltoid": 60,
+      "SerratusAnterior": 10
+    }
+  },
+  {
+    "name": "Chest Press Machine",
+    "id": "machine-chest-press",
+    "loadType": "PerSide",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "SternalHead": 90,
+      "CostalHead": 60,
+      "ClavicularHead": 30,
+      "LongTricep": 45,
+      "LateralTricep": 45,
+      "MedialTricep": 45,
+      "AnteriorDeltoid": 35,
+      "SerratusAnterior": 10
+    }
+  },
+  {
+    "name": "Cable Chest Fly",
+    "id": "cable-chest-fly",
+    "loadType": "PerSide",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "SternalHead": 80,
+      "CostalHead": 60,
+      "ClavicularHead": 30,
+      "AnteriorDeltoid": 30,
+      "SerratusAnterior": 15,
+      "MiddleTrapezius": 10,
+      "LowerTrapezius": 10
+    }
+  },
+  {
+    "name": "Pec Deck (Machine Fly)",
+    "id": "pec-deck-machine-fly",
+    "loadType": "PerSide",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "SternalHead": 85,
+      "CostalHead": 65,
+      "ClavicularHead": 35,
+      "AnteriorDeltoid": 30
+    }
+  },
+  {
+    "name": "Push-Up",
+    "id": "push-up",
+    "loadType": "BodyweightSided",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "SternalHead": 90,
+      "ClavicularHead": 50,
+      "LongTricep": 70,
+      "LateralTricep": 70,
+      "MedialTricep": 70,
+      "AnteriorDeltoid": 60,
+      "UpperAbs": 20,
+      "TransverseAbs": 20,
+      "SerratusAnterior": 20
+    }
+  },
+  {
+    "name": "Diamond Push-Up (Close-Grip)",
+    "id": "diamond-push-up",
+    "loadType": "BodyweightSided",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "SternalHead": 70,
+      "ClavicularHead": 30,
+      "LongTricep": 80,
+      "LateralTricep": 80,
+      "MedialTricep": 80,
+      "AnteriorDeltoid": 50
+    }
+  },
+  {
+    "name": "Parallel Bar Dip",
+    "id": "parallel-bar-dip",
+    "loadType": "Bodyweight",
+    "muscles": {
+      "CostalHead": 60,
+      "SternalHead": 40,
+      "LongTricep": 100,
+      "LateralTricep": 100,
+      "MedialTricep": 100,
+      "AnteriorDeltoid": 40,
+      "LowerTrapezius": 10,
+      "UpperTrapezius": 10
+    }
+  },
+  {
+    "name": "Bent-Over Barbell Row",
+    "id": "barbell-bent-over-row",
+    "loadType": "Total",
+    "muscles": {
+      "ThoracicLats": 80,
+      "LumbarLats": 80,
+      "MiddleTrapezius": 60,
+      "LowerTrapezius": 50,
+      "Rhomboids": 60,
+      "TeresMajor": 50,
+      "LongBicep": 50,
+      "ShortBicep": 40,
+      "Brachialis": 30,
+      "Brachioradialis": 30,
+      "ErectorSpinae": 30
+    }
+  },
+  {
+    "name": "One-Arm Dumbbell Row",
+    "id": "one-arm-dumbbell-row",
+    "loadType": "PerSide",
+    "defaultSeparateSides": true,
+    "muscles": {
+      "ThoracicLats": 85,
+      "LumbarLats": 70,
+      "MiddleTrapezius": 60,
+      "LowerTrapezius": 40,
+      "Rhomboids": 50,
+      "TeresMajor": 40,
+      "LongBicep": 40,
+      "ShortBicep": 30,
+      "Brachialis": 20,
+      "Brachioradialis": 20,
+      "ErectorSpinae": 30
+    }
+  },
+  {
+    "name": "Seated Cable Row",
+    "id": "seated-cable-row",
+    "loadType": "PerSide",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "ThoracicLats": 85,
+      "LumbarLats": 65,
+      "MiddleTrapezius": 70,
+      "LowerTrapezius": 50,
+      "Rhomboids": 60,
+      "TeresMajor": 45,
+      "LongBicep": 50,
+      "ShortBicep": 40,
+      "Brachialis": 30,
+      "Brachioradialis": 20
+    }
+  },
+  {
+    "name": "Lat Pulldown (Wide Grip)",
+    "id": "wide-grip-lat-pulldown",
+    "loadType": "Total",
+    "muscles": {
+      "ThoracicLats": 100,
+      "LumbarLats": 100,
+      "MiddleTrapezius": 50,
+      "LowerTrapezius": 50,
+      "Rhomboids": 40,
+      "TeresMajor": 60,
+      "LongBicep": 60,
+      "ShortBicep": 50,
+      "Brachialis": 30,
+      "Brachioradialis": 30,
+      "RotatorCuff": 20,
+      "WristFlexors": 20,
+      "WristExtensors": 10,
+      "UpperAbs": 20
+    }
+  },
+  {
+    "name": "Lat Pulldown (Close-Grip)",
+    "id": "close-grip-lat-pulldown",
+    "loadType": "PerSide",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "ThoracicLats": 90,
+      "LumbarLats": 90,
+      "MiddleTrapezius": 60,
+      "LowerTrapezius": 50,
+      "Rhomboids": 50,
+      "TeresMajor": 50,
+      "LongBicep": 80,
+      "ShortBicep": 60,
+      "Brachialis": 40,
+      "Brachioradialis": 40,
+      "RotatorCuff": 15
+    }
+  },
+  {
+    "name": "Pull-Up (Overhand Grip)",
+    "id": "pull-up-overhand",
+    "loadType": "BodyweightSided",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "ThoracicLats": 100,
+      "LumbarLats": 90,
+      "MiddleTrapezius": 50,
+      "LowerTrapezius": 50,
+      "Rhomboids": 40,
+      "TeresMajor": 60,
+      "LongBicep": 70,
+      "ShortBicep": 50,
+      "Brachialis": 40,
+      "Brachioradialis": 30,
+      "RotatorCuff": 20
+    }
+  },
+  {
+    "name": "Chin-Up (Underhand Grip)",
+    "id": "chin-up-underhand",
+    "loadType": "BodyweightSided",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "ThoracicLats": 90,
+      "LumbarLats": 80,
+      "MiddleTrapezius": 40,
+      "LowerTrapezius": 40,
+      "Rhomboids": 30,
+      "TeresMajor": 50,
+      "LongBicep": 100,
+      "ShortBicep": 80,
+      "Brachialis": 60,
+      "Brachioradialis": 50
+    }
+  },
+  {
+    "name": "Straight-Arm Pulldown",
+    "id": "straight-arm-pulldown",
+    "loadType": "Total",
+    "muscles": {
+      "ThoracicLats": 100,
+      "LumbarLats": 80,
+      "TeresMajor": 60,
+      "LongBicep": 30,
+      "ShortBicep": 20,
+      "PosteriorDeltoid": 20,
+      "UpperTrapezius": 10
+    }
+  },
+  {
+    "name": "Deadlift (Barbell)",
+    "id": "barbell-deadlift",
+    "loadType": "Total",
+    "muscles": {
+      "GluteusMaximus": 90,
+      "VastusLateralis": 85,
+      "VastusMedialis": 85,
+      "VastusIntermedius": 85,
+      "RectusFemoris": 60,
+      "BicepsFemorisLongHead": 70,
+      "Semitendinosus": 60,
+      "Semimembranosus": 60,
+      "ErectorSpinae": 60,
+      "UpperTrapezius": 30,
+      "LowerTrapezius": 20
+    }
+  },
+  {
+    "name": "Romanian Deadlift (Barbell)",
+    "id": "romanian-deadlift",
+    "loadType": "Total",
+    "muscles": {
+      "GluteusMaximus": 100,
+      "BicepsFemorisLongHead": 90,
+      "Semitendinosus": 85,
+      "Semimembranosus": 85,
+      "ErectorSpinae": 40
+    }
+  },
+  {
+    "name": "Good Morning (Barbell)",
+    "id": "good-morning-barbell",
+    "loadType": "Total",
+    "muscles": {
+      "GluteusMaximus": 90,
+      "ErectorSpinae": 100,
+      "BicepsFemorisLongHead": 60,
+      "Semitendinosus": 50,
+      "Semimembranosus": 50
+    }
+  },
+  {
+    "name": "Back Extension",
+    "id": "back-extension",
+    "loadType": "Total",
+    "muscles": {
+      "ErectorSpinae": 100,
+      "GluteusMaximus": 70,
+      "BicepsFemorisLongHead": 50,
+      "Semitendinosus": 50,
+      "Semimembranosus": 50
+    }
+  },
+  {
+    "name": "Barbell Back Squat",
+    "id": "barbell-back-squat",
+    "loadType": "Total",
+    "muscles": {
+      "GluteusMaximus": 90,
+      "VastusLateralis": 100,
+      "VastusMedialis": 100,
+      "VastusIntermedius": 100,
+      "RectusFemoris": 80,
+      "Semimembranosus": 20,
+      "Semitendinosus": 20,
+      "BicepsFemorisLongHead": 20,
+      "ErectorSpinae": 30,
+      "LowerTrapezius": 10
+    }
+  },
+  {
+    "name": "Front Squat (Barbell)",
+    "id": "front-squat",
+    "loadType": "Total",
+    "muscles": {
+      "GluteusMaximus": 70,
+      "VastusLateralis": 100,
+      "VastusMedialis": 100,
+      "VastusIntermedius": 100,
+      "RectusFemoris": 90,
+      "Semimembranosus": 20,
+      "Semitendinosus": 20,
+      "BicepsFemorisLongHead": 20,
+      "UpperTrapezius": 20
+    }
+  },
+  {
+    "name": "Bulgarian Split Squat",
+    "id": "bulgarian-split-squat",
+    "loadType": "PerSide",
+    "defaultSeparateSides": true,
+    "muscles": {
+      "GluteusMaximus": 85,
+      "VastusLateralis": 90,
+      "VastusMedialis": 90,
+      "VastusIntermedius": 90,
+      "RectusFemoris": 70,
+      "Semimembranosus": 30,
+      "Semitendinosus": 30,
+      "BicepsFemorisLongHead": 30
+    }
+  },
+  {
+    "name": "Goblet Squat",
+    "id": "goblet-squat",
+    "loadType": "Total",
+    "muscles": {
+      "GluteusMaximus": 80,
+      "VastusLateralis": 90,
+      "VastusIntermedius": 90,
+      "VastusMedialis": 90,
+      "RectusFemoris": 70,
+      "Semimembranosus": 20,
+      "Semitendinosus": 20
+    }
+  },
+  {
+    "name": "Leg Press",
+    "id": "leg-press",
+    "loadType": "PerSide",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "VastusLateralis": 100,
+      "VastusMedialis": 100,
+      "VastusIntermedius": 100,
+      "RectusFemoris": 80,
+      "GluteusMaximus": 85,
+      "BicepsFemorisLongHead": 20,
+      "Semimembranosus": 20
+    }
+  },
+  {
+    "name": "Leg Extension",
+    "id": "leg-extension",
+    "loadType": "PerSide",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "VastusLateralis": 100,
+      "VastusMedialis": 100,
+      "VastusIntermedius": 100,
+      "RectusFemoris": 80
+    }
+  },
+  {
+    "name": "Hamstring Curl (Machine)",
+    "id": "machine-hamstring-curl",
+    "loadType": "PerSide",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "BicepsFemorisLongHead": 100,
+      "BicepsFemorisShortHead": 100,
+      "Semitendinosus": 100,
+      "Semimembranosus": 100,
+      "GluteusMaximus": 30
+    }
+  },
+  {
+    "name": "Hip Thrust (Barbell)",
+    "id": "hip-thrust",
+    "loadType": "Total",
+    "muscles": {
+      "GluteusMaximus": 100,
+      "Semimembranosus": 60,
+      "BicepsFemorisLongHead": 60,
+      "LowerTrapezius": 20
+    }
+  },
+  {
+    "name": "Cable Hip Abduction",
+    "id": "cable-hip-abduction",
+    "loadType": "PerSide",
+    "defaultSeparateSides": true,
+    "muscles": {
+      "HipAbductors": 100,
+      "GluteusMedius": 90,
+      "GluteusMinimus": 90
+    }
+  },
+  {
+    "name": "Lying Hip Adduction",
+    "id": "lying-hip-adduction",
+    "loadType": "PerSide",
+    "defaultSeparateSides": true,
+    "muscles": {
+      "HipAdductor": 10
+    }
+  },
+  {
+    "name": "Cable Woodchopper",
+    "id": "cable-woodchopper",
+    "loadType": "PerSide",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "ExternalObliques": 70,
+      "InternalObliques": 70,
+      "LowerAbs": 40,
+      "ErectorSpinae": 30
+    }
+  },
+  {
+    "name": "Russian Twist (Medicine Ball)",
+    "id": "russian-twist",
+    "loadType": "PerSide",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "ExternalObliques": 90,
+      "InternalObliques": 90,
+      "UpperAbs": 40,
+      "LowerAbs": 40
+    }
+  },
+  {
+    "name": "Crunches",
+    "id": "crunches",
+    "loadType": "Bodyweight",
+    "muscles": {
+      "UpperAbs": 100,
+      "LowerAbs": 60,
+      "TransverseAbs": 20
+    }
+  },
+  {
+    "name": "Hanging Leg Raise",
+    "id": "hanging-leg-raise",
+    "loadType": "BodyweightSided",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "LowerAbs": 100,
+      "HipFlexors": 50,
+      "UpperAbs": 30
+    }
+  },
+  {
+    "name": "Plank",
+    "id": "plank",
+    "loadType": "BodyweightSided",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "TransverseAbs": 100,
+      "ExternalObliques": 50,
+      "InternalObliques": 50,
+      "UpperAbs": 40,
+      "LowerAbs": 40,
+      "ErectorSpinae": 20,
+      "HipFlexors": 10
+    }
+  },
+  {
+    "name": "Bicycle Crunch",
+    "id": "bicycle-crunch",
+    "loadType": "BodyweightSided",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "UpperAbs": 80,
+      "LowerAbs": 80,
+      "ExternalObliques": 90,
+      "InternalObliques": 90
+    }
+  },
+  {
+    "name": "Barbell Overhead Press",
+    "id": "barbell-overhead-press",
+    "loadType": "Total",
+    "muscles": {
+      "AnteriorDeltoid": 100,
+      "LateralDeltoid": 80,
+      "UpperTrapezius": 60,
+      "LongTricep": 70,
+      "LateralTricep": 70,
+      "MedialTricep": 70,
+      "PectoralisMinor": 20,
+      "RotatorCuff": 20
+    }
+  },
+  {
+    "name": "Dumbbell Shoulder Press (Seated)",
+    "id": "dumbbell-shoulder-press",
+    "loadType": "PerSide",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "AnteriorDeltoid": 100,
+      "LateralDeltoid": 80,
+      "UpperTrapezius": 50,
+      "LongTricep": 60,
+      "LateralTricep": 60,
+      "MedialTricep": 60
+    }
+  },
+  {
+    "name": "Smith Machine Overhead Press",
+    "id": "smith-overhead-press",
+    "loadType": "Total",
+    "muscles": {
+      "AnteriorDeltoid": 90,
+      "LateralDeltoid": 70,
+      "UpperTrapezius": 40,
+      "LongTricep": 60,
+      "LateralTricep": 60,
+      "MedialTricep": 60
+    }
+  },
+  {
+    "name": "Military Press (Behind Neck)",
+    "id": "barbell-behind-neck-press",
+    "loadType": "Total",
+    "muscles": {
+      "LateralDeltoid": 90,
+      "PosteriorDeltoid": 80,
+      "AnteriorDeltoid": 60,
+      "UpperTrapezius": 60,
+      "LongTricep": 60,
+      "LateralTricep": 60,
+      "MedialTricep": 60
+    }
+  },
+  {
+    "name": "Lateral Raise (Dumbbell)",
+    "id": "dumbbell-lateral-raise",
+    "loadType": "PerSide",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "LateralDeltoid": 100,
+      "UpperTrapezius": 20,
+      "RotatorCuff": 10
+    }
+  },
+  {
+    "name": "Front Raise (Dumbbell)",
+    "id": "dumbbell-front-raise",
+    "loadType": "PerSide",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "AnteriorDeltoid": 100,
+      "UpperTrapezius": 10
+    }
+  },
+  {
+    "name": "Reverse Fly (Dumbbell, Prone)",
+    "id": "dumbbell-reverse-fly",
+    "loadType": "PerSide",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "PosteriorDeltoid": 100,
+      "MiddleTrapezius": 60,
+      "LowerTrapezius": 40,
+      "RotatorCuff": 20
+    }
+  },
+  {
+    "name": "Face Pull (Cable)",
+    "id": "cable-face-pull",
+    "loadType": "PerSide",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "PosteriorDeltoid": 80,
+      "MiddleTrapezius": 70,
+      "LowerTrapezius": 60,
+      "RotatorCuff": 50,
+      "UpperTrapezius": 40
+    }
+  },
+  {
+    "name": "Upright Row (Barbell)",
+    "id": "barbell-upright-row",
+    "loadType": "Total",
+    "muscles": {
+      "LateralDeltoid": 80,
+      "UpperTrapezius": 60,
+      "AnteriorDeltoid": 40,
+      "LongBicep": 30,
+      "ShortBicep": 30
+    }
+  },
+  {
+    "name": "Barbell Shrug",
+    "id": "barbell-shrug",
+    "loadType": "Total",
+    "muscles": {
+      "UpperTrapezius": 100,
+      "MiddleTrapezius": 30
+    }
+  },
+  {
+    "name": "Seated Barbell Curl",
+    "id": "barbell-curl",
+    "loadType": "Total",
+    "muscles": {
+      "LongBicep": 100,
+      "ShortBicep": 100,
+      "Brachialis": 60,
+      "Brachioradialis": 30
+    }
+  },
+  {
+    "name": "Hammer Curl (Dumbbell)",
+    "id": "dumbbell-hammer-curl",
+    "loadType": "PerSide",
+    "defaultSeparateSides": true,
+    "muscles": {
+      "LongBicep": 60,
+      "ShortBicep": 60,
+      "Brachialis": 100,
+      "Brachioradialis": 100
+    }
+  },
+  {
+    "name": "Concentration Curl",
+    "id": "concentration-curl",
+    "loadType": "PerSide",
+    "defaultSeparateSides": true,
+    "muscles": {
+      "LongBicep": 100,
+      "ShortBicep": 100,
+      "Brachialis": 50
+    }
+  },
+  {
+    "name": "Triceps Pushdown (Cable)",
+    "id": "cable-triceps-pushdown",
+    "loadType": "PerSide",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "LongTricep": 100,
+      "LateralTricep": 100,
+      "MedialTricep": 100,
+      "AnteriorDeltoid": 10,
+      "PectoralisMinor": 10
+    }
+  },
+  {
+    "name": "Overhead Triceps Extension (Dumbbell)",
+    "id": "dumbbell-overhead-triceps-extension",
+    "loadType": "PerSide",
+    "defaultSeparateSides": false,
+    "muscles": {
+      "LongTricep": 100,
+      "LateralTricep": 60,
+      "MedialTricep": 60,
+      "AnteriorDeltoid": 20
+    }
+  },
+  {
+    "name": "Skullcrusher (EZ Bar)",
+    "id": "ez-bar-skullcrusher",
+    "loadType": "Total",
+    "muscles": {
+      "LongTricep": 100,
+      "LateralTricep": 100,
+      "MedialTricep": 100,
+      "AnteriorDeltoid": 10
+    }
+  },
+  {
+    "name": "Dumbbell Wrist Curl",
+    "id": "dumbbell-wrist-curl",
+    "loadType": "PerSide",
+    "defaultSeparateSides": true,
+    "muscles": {
+      "WristFlexors": 100,
+      "Brachioradialis": 30
+    }
+  },
+  {
+    "name": "Dumbbell Reverse Wrist Curl",
+    "id": "dumbbell-reverse-wrist-curl",
+    "loadType": "PerSide",
+    "defaultSeparateSides": true,
+    "muscles": {
+      "WristExtensors": 100,
+      "Brachioradialis": 30
+    }
+  },
+  {
+    "name": "Dumbbell Wrist Supination",
+    "id": "dumbbell-wrist-supination",
+    "loadType": "PerSide",
+    "defaultSeparateSides": true,
+    "muscles": {
+      "Supinators": 100
+    }
+  },
+  {
+    "name": "Dumbbell Wrist Pronation",
+    "id": "dumbbell-wrist-pronation",
+    "loadType": "PerSide",
+    "defaultSeparateSides": true,
+    "muscles": {
+      "Pronators": 100
+    }
+  }
+]
