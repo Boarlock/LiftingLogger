@@ -1,4 +1,4 @@
-﻿namespace Lifting.Core;
+namespace Lifting.Core;
 
 public static class CalculationUtility {
     private const decimal PoundsToGrams = 453.59237m;
@@ -87,7 +87,7 @@ public static class CalculationUtility {
             Muscle.GluteusMedius or
             Muscle.GluteusMinimus or
             Muscle.HipAbductors or
-            Muscle.HipAdductor or
+            Muscle.HipAdductors or
             Muscle.HipFlexors
                 => MuscleGroup.UpperLegs,
 

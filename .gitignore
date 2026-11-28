@@ -1,14 +1,11 @@
 # Build outputs
-*bin/
-*obj/
+[Bb]in/
+[Oo]bj/
 
 # User-specific files
-*.vs/
+.vs/
 *.user
 *.suo
 
 # OS-generated files
 *.DS_Store
-
-# Config files
-.editorconfig

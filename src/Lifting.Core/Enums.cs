@@ -1,4 +1,4 @@
-﻿namespace Lifting.Core;
+namespace Lifting.Core;
 
 public enum WeightUnit { Pounds, Kilos }
 public enum LoadType { None = 0, Total, PerSide, Bodyweight, BodyweightSided }
@@ -63,7 +63,7 @@ public enum Muscle {
     GluteusMedius,
     GluteusMinimus,
     HipAbductors,
-    HipAdductor,
+    HipAdductors,
     HipFlexors,
     MedialCalves,
     LateralCalves,

@@ -541,7 +541,7 @@
     "loadType": "PerSide",
     "defaultSeparateSides": true,
     "muscles": {
-      "HipAdductor": 10
+      "HipAdductors": 100
     }
   },
   {
