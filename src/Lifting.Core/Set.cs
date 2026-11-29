@@ -1,7 +1,23 @@
 
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("Lifting.Data")]
+
 namespace Lifting.Core;
 
 public sealed record class Set : ITickable {
+
+    internal Set CopyTo(Block parent) => new(Definition, parent) {
+
+        Reps = Reps,
+        RIR = RIR,
+        Weight = Weight,
+        WeightModifier = WeightModifier,
+        WeightUnit = WeightUnit,
+        RestDuration = RestDuration,
+        BodyweightGrams = BodyweightGrams,
+        IsSided = IsSided,
+        IsWarmup = IsWarmup,
+        Notes = Notes
+    };
 
     public Block Parent { get; }
     public ExerciseDefinition Definition { get; }
@@ -31,7 +47,7 @@ public sealed record class Set : ITickable {
     public override int GetHashCode()
         => Id.GetHashCode();
 
-    public TimeSpan Elapsed { get; private set; }
+    public TimeSpan Elapsed { get; internal set; }
     public bool IsActive { get; private set; }
 
     // Tuples are used to represent different data for each side, if IsSided is false then only the first tuple is evaluated.

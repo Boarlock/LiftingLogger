@@ -1,7 +1,16 @@
 
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("Lifting.Data")]
+
 namespace Lifting.Core;
 
 public sealed class Block(Workout parent) : ITickable {
+
+    internal Block CopyTo(Workout parent) {
+
+        Block copy = new(parent) { _customName = _customName };
+        copy._sets.AddRange(_sets.Select(s => s.CopyTo(copy)));
+        return copy;
+    }
 
     public Workout Parent { get; } = parent;
     public Guid Id { get; init; } = Guid.CreateVersion7();
@@ -17,13 +26,14 @@ public sealed class Block(Workout parent) : ITickable {
         .ToDictionary(g => g.Key, g => g.Max(c => c.Contribution));
 
     public IReadOnlyList<Set> Sets => _sets;
-    public TimeSpan Elapsed { get; private set; }
+    public TimeSpan Elapsed { get; internal set; }
     public bool IsActive { get; private set; }
 
     private List<Set> _sets = [];
     private string? _customName;
 
     public void Rename(string? name) => _customName = name; // null restores the automatic name
+    internal void Attach(Set set) => _sets.Add(set);
 
     public Guid AddSet() {
 
