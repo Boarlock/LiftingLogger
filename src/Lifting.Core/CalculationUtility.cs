@@ -1,21 +1,32 @@
+using System.Numerics;
+
 namespace Lifting.Core;
 
 public static class CalculationUtility {
     private const decimal PoundsToGrams = 453.59237m;
 
-    public static long ToGrams(decimal value, WeightUnit unit) {
+    public static (T, T) Add<T>((T Left, T Right) a, (T Left, T Right) b)
+        where T : INumber<T>
+        => (a.Left + b.Left, a.Right + b.Right);
 
-        decimal grams = unit switch {
+    public static (T, T) Multiply<T>((T Left, T Right) a, (T Left, T Right) b)
+        where T : INumber<T>
+        => (a.Left * b.Left, a.Right * b.Right);
 
-            WeightUnit.Pounds => value * PoundsToGrams,
-            WeightUnit.Kilos => value * 1000m,
+    public static (decimal, decimal) ToGrams((decimal, decimal) value, WeightUnit unit) {
+
+        (decimal Left, decimal Right) grams = unit switch {
+
+            WeightUnit.Pounds => Multiply(value, (PoundsToGrams, PoundsToGrams)),
+            WeightUnit.Kilos => Multiply(value, (1000m, 1000m)),
             _ => throw new ArgumentOutOfRangeException(nameof(unit))
         };
 
-        return decimal.ToInt64(decimal.Round(grams, 0, MidpointRounding.AwayFromZero));
+        return (decimal.Round(grams.Left, 0, MidpointRounding.AwayFromZero),
+            decimal.Round(grams.Right, 0, MidpointRounding.AwayFromZero));
     }
 
-    public static decimal FromGrams(long grams, WeightUnit unit) {
+    public static decimal FromGrams(decimal grams, WeightUnit unit) {
 
         return unit switch {
 
@@ -98,4 +109,65 @@ public static class CalculationUtility {
                 => MuscleGroup.LowerLegs
         };
     }
+
+    public static (decimal, decimal) TotalReps(params Set[] sets) {
+
+        var total = (0m, 0m);
+
+        foreach (Set set in sets)
+            total = Add(total, set.Reps);
+
+        return total;
+    }
+
+    public static (decimal, decimal) TotalVolume(Set set)
+        => Multiply(set.Reps, EffectiveWeight(set));
+
+    public static (decimal, decimal) TotalVolume(params Set[] sets) {
+
+        var total = (0m, 0m);
+
+        foreach (Set set in sets)
+            total = Add(total, TotalVolume(set));
+
+        return total;
+    }
+
+    public static (int, int) EstimatedOneRepMax(Set set) {
+
+        var load = EffectiveWeight(set);
+
+        return (EstimateSide(load.Left, set.Reps.Left, set.WeightUnit),
+                EstimateSide(load.Right, set.Reps.Right, set.WeightUnit));
+    }
+
+    private static int EstimateSide(decimal grams, decimal reps, WeightUnit unit) {
+
+        if (reps < 1)
+            return 0; // No full rep, so nothing to estimate
+
+        decimal oneRepMax = reps > 10
+            ? grams * (30 + reps) / 30   // Epley: w * (1 + r / 30)
+            : grams * 36 / (37 - reps);  // Brzycki: w * 36 / (37 - r)
+
+        // Round first so 224.9994 lb doesn't floor to 224
+        return (int)Math.Floor(Math.Round(FromGrams(oneRepMax, unit), 2));
+    }
+
+    public static (decimal Left, decimal Right) EffectiveWeight(Set set)
+        => set.Definition.LoadType switch {
+
+        LoadType.Total or LoadType.PerSide
+            => ToGrams(set.Weight, set.WeightUnit),
+        LoadType.Bodyweight or LoadType.BodyweightSided
+            => AddBodyweight(ToGrams(set.WeightModifier, set.WeightUnit), set.BodyweightGrams),
+        LoadType.None
+            => throw new InvalidOperationException("Exercise has no load type.")
+    };
+
+    private static (decimal, decimal) AddBodyweight(
+    (decimal Left, decimal Right) modifier,
+    decimal bodyweight)
+        => (Math.Max(0m, bodyweight + modifier.Left),
+            Math.Max(0m, bodyweight + modifier.Right));
 }

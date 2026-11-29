@@ -3,6 +3,7 @@ using Microsoft.Extensions.Logging;
 namespace Lifting.App;
 
 public static class MauiProgram {
+
 	public static MauiApp CreateMauiApp() {
 
 		var builder = MauiApp.CreateBuilder();

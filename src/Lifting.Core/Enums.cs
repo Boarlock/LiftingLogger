@@ -1,6 +1,6 @@
 namespace Lifting.Core;
 
-public enum WeightUnit { Pounds, Kilos }
+public enum WeightUnit { Pounds = 0, Kilos } // Pounds can be default
 public enum LoadType { None = 0, Total, PerSide, Bodyweight, BodyweightSided }
 
 public enum MuscleGroup {
