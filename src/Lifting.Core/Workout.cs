@@ -3,36 +3,35 @@ namespace Lifting.Core;
 
 public sealed class Workout : ITickable {
 
-    public List<Block> Blocks { get; } = [];
     public Guid Id { get; init; } = Guid.CreateVersion7();
 
     public string Name => _customName
-        ?? "EmptyWorkout";
+        ?? "Workout";
 
+    public IReadOnlyList<Block> Blocks => _blocks;
     public TimeSpan Elapsed { get; private set; }
     public bool IsActive { get; private set; }
 
+    private List<Block> _blocks = [];
     private string? _customName;
 
     public void Rename(string? name) => _customName = name; // null restores the automatic name
 
     public Guid AddBlock() {
 
-        if (Blocks is { Count: 0 })
-            return new Guid();
-
         Block newBlock = new(this);
 
-        Blocks.Add(newBlock);
+        _blocks.Add(newBlock);
         return newBlock.Id;
     }
 
-    public bool RemoveSet(Guid id)
-        => Blocks.RemoveAll(s => s.Id == id) > 0;
+    public Block? FindBlock(Guid id) => _blocks.FirstOrDefault(s => s.Id == id);
 
-    public void Pause() 
-        => IsActive = false;
-    
+    public bool RemoveBlock(Guid id)
+        => _blocks.RemoveAll(s => s.Id == id) > 0;
+
+    public void Pause()
+    => IsActive = false;
     public void Resume() 
         => IsActive = true;
     
@@ -43,7 +42,25 @@ public sealed class Workout : ITickable {
 
         Elapsed += elapsed;
 
-        foreach (Block block in Blocks)
+        foreach (Block block in _blocks)
             block.Tick(elapsed);
+    }
+
+    public bool Activate(Guid setId) {
+
+        Set? target = _blocks
+            .SelectMany(b => b.Sets)
+            .FirstOrDefault(s => s.Id == setId);
+
+        if (target is null)
+            return false; // Unknown ID, leave the current set running
+
+        foreach (Block block in _blocks)
+            block.Pause();
+        
+        Resume();
+        target.Parent.Resume();
+        target.Resume();
+        return true;
     }
 }

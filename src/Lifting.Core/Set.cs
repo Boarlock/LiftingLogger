@@ -50,10 +50,10 @@ public sealed record class Set : ITickable {
     // Optional
     public string? Notes { get; set; }
 
-    public void Pause()
+    // To be called by Workout.Activate()
+    internal void Pause()
         => IsActive = false;
-
-    public void Resume()
+    internal void Resume()
         => IsActive = true;
 
     public void Tick(TimeSpan elapsed) {

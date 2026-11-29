@@ -7,31 +7,32 @@ public sealed class Block(Workout parent) : ITickable {
     public Guid Id { get; init; } = Guid.CreateVersion7();
 
     public string Name => _customName
-        ?? (Sets.Count == 0
+        ?? (_sets.Count == 0
             ? "Empty"
-            : string.Join(" + ", Sets.Select(s => s.Definition.Name).Distinct()));
+            : string.Join(" + ", _sets.Select(s => s.Definition.Name).Distinct()));
 
-    public List<Set> Sets { get; } = [];
-    public IReadOnlyDictionary<MuscleGroup, float> Groups => Sets
+    public IReadOnlyDictionary<MuscleGroup, float> Groups => _sets
         .SelectMany(s => s.Definition.Contributions)
         .GroupBy(c => CalculationUtility.GetGroup(c.Muscle))
         .ToDictionary(g => g.Key, g => g.Max(c => c.Contribution));
 
+    public IReadOnlyList<Set> Sets => _sets;
     public TimeSpan Elapsed { get; private set; }
     public bool IsActive { get; private set; }
 
+    private List<Set> _sets = [];
     private string? _customName;
 
     public void Rename(string? name) => _customName = name; // null restores the automatic name
 
     public Guid AddSet() {
 
-        if (Sets is { Count: 0 })
-            return new Guid();
+        if (_sets is { Count: 0 })
+            return Guid.Empty;
 
-        Set newSet = Sets[^1].Duplicate();
+        Set newSet = _sets[^1].Duplicate();
 
-        Sets.Add(newSet);
+        _sets.Add(newSet);
         return newSet.Id;
     }
 
@@ -39,17 +40,24 @@ public sealed class Block(Workout parent) : ITickable {
 
         Set newSet = new(def, this);
 
-        Sets.Add(newSet);
+        _sets.Add(newSet);
         return newSet.Id;
     }
 
-    public bool RemoveSet(Guid id)
-        => Sets.RemoveAll(s => s.Id == id) > 0;
-    
-    public void Pause()
-        => IsActive = false;
+    public Set? FindSet(Guid id) => _sets.FirstOrDefault(s => s.Id == id);
 
-    public void Resume()
+    public bool RemoveSet(Guid id)
+        => _sets.RemoveAll(s => s.Id == id) > 0;
+
+    // To be called by Workout.Activate()
+    internal void Pause() {
+
+        foreach (Set set in _sets)
+            set.Pause();
+
+        IsActive = false;
+    }
+    internal void Resume()
         => IsActive = true;
 
     public void Tick(TimeSpan elapsed) {
@@ -59,7 +67,7 @@ public sealed class Block(Workout parent) : ITickable {
 
         Elapsed += elapsed;
 
-        foreach (Set set in Sets)
+        foreach (Set set in _sets)
             set.Tick(elapsed);
     }
 }
