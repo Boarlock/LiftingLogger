@@ -1,40 +1,65 @@
 
 namespace Lifting.Core;
 
-public sealed class Block(Workout parent) {
+public sealed class Block(Workout parent) : ITickable {
 
-    public Workout Parent { get; init; } = parent;
-    public string Name { get; private set; } = "Empty";
+    public Workout Parent { get; } = parent;
+    public Guid Id { get; init; } = Guid.CreateVersion7();
+
+    public string Name => _customName
+        ?? (Sets.Count == 0
+            ? "Empty"
+            : string.Join(" + ", Sets.Select(s => s.Definition.Name).Distinct()));
 
     public List<Set> Sets { get; } = [];
-    public MuscleGroup[] Groups { get; }
+    public IReadOnlyDictionary<MuscleGroup, float> Groups => Sets
+        .SelectMany(s => s.Definition.Contributions)
+        .GroupBy(c => CalculationUtility.GetGroup(c.Muscle))
+        .ToDictionary(g => g.Key, g => g.Max(c => c.Contribution));
 
     public TimeSpan Elapsed { get; private set; }
     public bool IsActive { get; private set; }
 
-    public bool AddSet() {
+    private string? _customName;
+
+    public void Rename(string? name) => _customName = name; // null restores the automatic name
+
+    public Guid AddSet() {
 
         if (Sets is { Count: 0 })
-            return false;
+            return new Guid();
 
-        AddSet(Sets[^1].Definition);
-        return true;
+        Set newSet = Sets[^1].Duplicate();
+
+        Sets.Add(newSet);
+        return newSet.Id;
     }
 
-    public void AddSet(ExerciseDefinition def) {
+    public Guid AddSet(ExerciseDefinition def) {
 
-        Sets.Add(new Set(def, this));
-        UpdateName();
+        Set newSet = new(def, this);
+
+        Sets.Add(newSet);
+        return newSet.Id;
     }
 
-    public void UpdateName(string? name = null) {
+    public bool RemoveSet(Guid id)
+        => Sets.RemoveAll(s => s.Id == id) > 0;
+    
+    public void Pause()
+        => IsActive = false;
 
-        if (name is not null) {
+    public void Resume()
+        => IsActive = true;
 
-            Name = name;
+    public void Tick(TimeSpan elapsed) {
+
+        if (!IsActive)
             return;
-        }
 
-        Name = string.Join(" + ", Sets.Select(s => s.Definition.Name));
+        Elapsed += elapsed;
+
+        foreach (Set set in Sets)
+            set.Tick(elapsed);
     }
 }

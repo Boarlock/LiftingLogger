@@ -1,10 +1,11 @@
 
 namespace Lifting.Core;
 
-public sealed class Set {
+public sealed record class Set : ITickable {
 
-    public Block Parent { get; init; }
-    public ExerciseDefinition Definition { get; init; }
+    public Block Parent { get; }
+    public ExerciseDefinition Definition { get; }
+    public Guid Id { get; init; } = Guid.CreateVersion7();
 
     public Set(
         ExerciseDefinition definition,
@@ -14,6 +15,21 @@ public sealed class Set {
         Definition = definition;
         IsSided = Definition.DefaultSeparateSides ?? false;
     }
+
+    public Set Duplicate() => this with {
+        Id = Guid.CreateVersion7(),
+        Elapsed = TimeSpan.Zero,
+        IsActive = false,
+        IsWarmup = false,
+        Notes = null
+    };
+
+    public bool Equals(Set? other)
+        => other is not null &&
+        Id == other.Id;
+
+    public override int GetHashCode()
+        => Id.GetHashCode();
 
     public TimeSpan Elapsed { get; private set; }
     public bool IsActive { get; private set; }
@@ -29,8 +45,22 @@ public sealed class Set {
     public TimeSpan? RestDuration { get; set; } // Copied from history, editable per set.
     public decimal BodyweightGrams { get; set; } // Copied from history, editable per set.
     public bool IsSided { get; set; }
-    public bool IsWarmup { get; set; } = false;
+    public bool IsWarmup { get; set; }
 
     // Optional
     public string? Notes { get; set; }
+
+    public void Pause()
+        => IsActive = false;
+
+    public void Resume()
+        => IsActive = true;
+
+    public void Tick(TimeSpan elapsed) {
+
+        if (!IsActive)
+            return;
+
+        Elapsed += elapsed;
+    }
 }
