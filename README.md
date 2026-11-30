@@ -15,3 +15,5 @@ A workout logging app built with .NET MAUI. Early development.
 
 ## License
 Source-available, not open source. All rights reserved. See LICENSE.
+
+![Lines of Code](https://raw.githubusercontent.com/Boarlock/LiftingLogger/badges/loc-badge.svg)
