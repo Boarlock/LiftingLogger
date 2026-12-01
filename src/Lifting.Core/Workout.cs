@@ -23,6 +23,8 @@ public sealed class Workout : ITickable {
     }
 
     public IReadOnlyList<Block> Blocks => _blocks;
+    public Block? LastActive { get; private set;  }
+
     public TimeSpan Elapsed { get; internal set; }
     public bool IsActive { get; private set; }
 
@@ -37,16 +39,26 @@ public sealed class Workout : ITickable {
         Block newBlock = new(this);
 
         _blocks.Add(newBlock);
+        newBlock.BlockActive += BlockActive;
         return newBlock.Id;
     }
 
     public Block? FindBlock(Guid id) => _blocks.FirstOrDefault(s => s.Id == id);
 
-    public bool RemoveBlock(Guid id)
-        => _blocks.RemoveAll(s => s.Id == id) > 0;
+    public bool RemoveBlock(Guid id) {
+
+        Block? block = _blocks.FirstOrDefault(b => b.Id == id);
+
+        if (block is null)
+            return false;
+
+        block.BlockActive -= BlockActive;
+        _blocks.Remove(block);
+        return true;
+    }
 
     public void Pause()
-    => IsActive = false;
+        => IsActive = false;
     public void Resume() 
         => IsActive = true;
     
@@ -77,5 +89,14 @@ public sealed class Workout : ITickable {
         target.Parent.Resume();
         target.Resume();
         return true;
+    }
+
+    private void BlockActive(Block newBlock) {
+
+        foreach (Block oldBlock in _blocks)
+            oldBlock.Pause();
+
+        newBlock.Resume();
+        LastActive = newBlock;
     }
 }

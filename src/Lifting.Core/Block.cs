@@ -26,6 +26,9 @@ public sealed class Block(Workout parent) : ITickable {
         .ToDictionary(g => g.Key, g => g.Max(c => c.Contribution));
 
     public IReadOnlyList<Set> Sets => _sets;
+    public Set? LastActive { get; private set; }
+
+    public event Action<Block>? BlockActive;
     public TimeSpan Elapsed { get; internal set; }
     public bool IsActive { get; private set; }
 
@@ -43,6 +46,7 @@ public sealed class Block(Workout parent) : ITickable {
         Set newSet = _sets[^1].Duplicate();
 
         _sets.Add(newSet);
+        newSet.SetActive += SetActive;
         return newSet.Id;
     }
 
@@ -51,13 +55,23 @@ public sealed class Block(Workout parent) : ITickable {
         Set newSet = new(def, this);
 
         _sets.Add(newSet);
+        newSet.SetActive += SetActive;
         return newSet.Id;
     }
 
     public Set? FindSet(Guid id) => _sets.FirstOrDefault(s => s.Id == id);
 
-    public bool RemoveSet(Guid id)
-        => _sets.RemoveAll(s => s.Id == id) > 0;
+    public bool RemoveSet(Guid id) {
+
+        Set? set = _sets.FirstOrDefault(s => s.Id == id);
+
+        if (set is null)
+            return false;
+
+        set.SetActive -= SetActive;
+        _sets.Remove(set);
+        return true;
+    }
 
     // To be called by Workout.Activate()
     internal void Pause() {
@@ -79,5 +93,14 @@ public sealed class Block(Workout parent) : ITickable {
 
         foreach (Set set in _sets)
             set.Tick(elapsed);
+    }
+
+    private void SetActive(Set newSet) {
+
+        foreach (Set oldSet in _sets)
+            oldSet.Pause();
+
+        newSet.Resume();
+        LastActive = newSet;
     }
 }

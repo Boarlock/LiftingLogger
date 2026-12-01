@@ -30,6 +30,8 @@ public sealed record class Set : ITickable {
         Parent = parent;
         Definition = definition;
         IsSided = Definition.DefaultSeparateSides ?? false;
+
+
     }
 
     public Set Duplicate() => this with {
@@ -47,6 +49,7 @@ public sealed record class Set : ITickable {
     public override int GetHashCode()
         => Id.GetHashCode();
 
+    public event Action<Set>? SetActive;
     public TimeSpan Elapsed { get; internal set; }
     public bool IsActive { get; private set; }
 
@@ -69,8 +72,11 @@ public sealed record class Set : ITickable {
     // To be called by Workout.Activate()
     internal void Pause()
         => IsActive = false;
-    internal void Resume()
-        => IsActive = true;
+    internal void Resume() {
+
+        IsActive = true;
+        SetActive?.Invoke(this);
+    }
 
     public void Tick(TimeSpan elapsed) {
 
