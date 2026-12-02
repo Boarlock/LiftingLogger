@@ -1,8 +1,11 @@
 using Microsoft.Extensions.Logging;
+using Lifting.Core;
 
 namespace Lifting.App;
 
 public static class MauiProgram {
+
+    public static Workout? ActiveWorkout;
 
 	public static MauiApp CreateMauiApp() {
 
@@ -15,10 +18,12 @@ public static class MauiProgram {
 				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
 			});
 
-#if DEBUG
+        #if DEBUG
         builder.Logging.AddDebug();
-#endif
+        #endif
 
-		return builder.Build();
+        builder.Services.AddSingleton<TickService>();
+
+        return builder.Build();
 	}
 }
