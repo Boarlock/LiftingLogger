@@ -14,7 +14,7 @@ internal sealed class WorkoutRow {
 
         Id = w.Id,
         TemplateId = w.TemplateId,
-        Name = w.Name,
+        Name = w.CustomName,
         Elapsed = w.Elapsed
     };
 

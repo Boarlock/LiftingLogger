@@ -1,6 +1,4 @@
 
-[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("Lifting.Data")]
-
 namespace Lifting.Core;
 
 public sealed record class Set : ITickable {

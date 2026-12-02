@@ -18,7 +18,7 @@ internal sealed class BlockRow {
         Id = b.Id,
         WorkoutId = b.Parent.Id,
         Position = position,
-        Name = b.Name,
+        Name = b.CustomName,
         Elapsed = b.Elapsed
     };
 

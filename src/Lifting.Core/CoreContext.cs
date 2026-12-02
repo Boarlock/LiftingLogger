@@ -1,4 +1,6 @@
 
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("Lifting.Data")]
+
 namespace Lifting.Core;
 
 public static class CoreContext {

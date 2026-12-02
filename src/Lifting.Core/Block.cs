@@ -1,6 +1,4 @@
 
-[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("Lifting.Data")]
-
 namespace Lifting.Core;
 
 public sealed class Block(Workout parent) : ITickable {
@@ -12,8 +10,8 @@ public sealed class Block(Workout parent) : ITickable {
             _customName = _customName
         };
 
-        foreach (Set set in _sets.Select(s => s.CopyTo(copy)))
-            Attach(set);
+        foreach (Set set in _sets.Select(s => s.CopyTo(copy)).ToList())
+            copy.Attach(set);
 
         return copy;
     }
@@ -39,6 +37,8 @@ public sealed class Block(Workout parent) : ITickable {
     public bool IsActive { get; private set; }
 
     private List<Set> _sets = [];
+
+    internal string? CustomName => _customName;
     private string? _customName;
 
     public void Rename(string? name) => _customName = name; // null restores the automatic name
@@ -53,8 +53,11 @@ public sealed class Block(Workout parent) : ITickable {
         _sets.Remove(set);
         set.SetActive -= SetActive;
 
-        if (LastActive == set)
+        if (LastActive == set) {
+
+            LastActive.Pause();
             LastActive = null;
+        }
     }
 
     public Guid AddSet() {
