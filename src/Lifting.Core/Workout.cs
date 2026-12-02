@@ -18,7 +18,9 @@ public sealed class Workout : ITickable {
             _customName = _customName
         };
 
-        copy._blocks.AddRange(_blocks.Select(b => b.CopyTo(copy)));
+        foreach (Block block in _blocks.Select(b => b.CopyTo(copy)))
+            Attach(block);
+
         return copy;
     }
 
@@ -32,14 +34,26 @@ public sealed class Workout : ITickable {
     private string? _customName;
 
     public void Rename(string? name) => _customName = name; // null restores the automatic name
-    internal void Attach(Block block) => _blocks.Add(block);
+    internal void Attach(Block block) {
+
+        _blocks.Add(block);
+        block.BlockActive += BlockActive;
+    }
+
+    internal void UnAttach(Block block) {
+
+        _blocks.Remove(block);
+        block.BlockActive -= BlockActive;
+
+        if (LastActive == block)
+            LastActive = null;
+    }
 
     public Guid AddBlock() {
 
         Block newBlock = new(this);
 
-        _blocks.Add(newBlock);
-        newBlock.BlockActive += BlockActive;
+        Attach(newBlock);
         return newBlock.Id;
     }
 
@@ -52,15 +66,17 @@ public sealed class Workout : ITickable {
         if (block is null)
             return false;
 
-        block.BlockActive -= BlockActive;
-        _blocks.Remove(block);
+        UnAttach(block);
         return true;
     }
 
     public void Pause()
         => IsActive = false;
-    public void Resume() 
-        => IsActive = true;
+    public void Resume() {
+
+        IsActive = true;
+        LastActive?.Resume();
+    }
     
     public void Tick(TimeSpan elapsed) {
 
@@ -73,30 +89,23 @@ public sealed class Workout : ITickable {
             block.Tick(elapsed);
     }
 
+    private void BlockActive(Block newBlock) {
+
+        foreach (Block oldBlock in _blocks)
+            if (oldBlock != newBlock)
+                oldBlock.Pause();
+
+        LastActive = newBlock;
+        Resume();
+    }
+
     public bool Activate(Guid setId) {
 
         Set? target = _blocks
             .SelectMany(b => b.Sets)
             .FirstOrDefault(s => s.Id == setId);
 
-        if (target is null)
-            return false; // Unknown ID, leave the current set running
-
-        foreach (Block block in _blocks)
-            block.Pause();
-        
-        Resume();
-        target.Parent.Resume();
-        target.Resume();
-        return true;
-    }
-
-    private void BlockActive(Block newBlock) {
-
-        foreach (Block oldBlock in _blocks)
-            oldBlock.Pause();
-
-        newBlock.Resume();
-        LastActive = newBlock;
+        target?.Resume();
+        return target is not null;
     }
 }

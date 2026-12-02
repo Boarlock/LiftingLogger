@@ -7,8 +7,14 @@ public sealed class Block(Workout parent) : ITickable {
 
     internal Block CopyTo(Workout parent) {
 
-        Block copy = new(parent) { _customName = _customName };
-        copy._sets.AddRange(_sets.Select(s => s.CopyTo(copy)));
+        Block copy = new(parent) {
+
+            _customName = _customName
+        };
+
+        foreach (Set set in _sets.Select(s => s.CopyTo(copy)))
+            Attach(set);
+
         return copy;
     }
 
@@ -36,7 +42,20 @@ public sealed class Block(Workout parent) : ITickable {
     private string? _customName;
 
     public void Rename(string? name) => _customName = name; // null restores the automatic name
-    internal void Attach(Set set) => _sets.Add(set);
+    internal void Attach(Set set) {
+
+        _sets.Add(set);
+        set.SetActive += SetActive;
+    }
+
+    internal void UnAttach(Set set) {
+
+        _sets.Remove(set);
+        set.SetActive -= SetActive;
+
+        if (LastActive == set)
+            LastActive = null;
+    }
 
     public Guid AddSet() {
 
@@ -45,8 +64,7 @@ public sealed class Block(Workout parent) : ITickable {
 
         Set newSet = _sets[^1].Duplicate();
 
-        _sets.Add(newSet);
-        newSet.SetActive += SetActive;
+        Attach(newSet);
         return newSet.Id;
     }
 
@@ -54,8 +72,7 @@ public sealed class Block(Workout parent) : ITickable {
 
         Set newSet = new(def, this);
 
-        _sets.Add(newSet);
-        newSet.SetActive += SetActive;
+        Attach(newSet);
         return newSet.Id;
     }
 
@@ -68,8 +85,7 @@ public sealed class Block(Workout parent) : ITickable {
         if (set is null)
             return false;
 
-        set.SetActive -= SetActive;
-        _sets.Remove(set);
+        UnAttach(set);
         return true;
     }
 
@@ -81,8 +97,15 @@ public sealed class Block(Workout parent) : ITickable {
 
         IsActive = false;
     }
-    internal void Resume()
-        => IsActive = true;
+    internal void Resume() {
+
+        if (IsActive)
+            return;
+
+        IsActive = true;
+        BlockActive?.Invoke(this);
+        LastActive?.Resume();
+    }
 
     public void Tick(TimeSpan elapsed) {
 
@@ -98,9 +121,10 @@ public sealed class Block(Workout parent) : ITickable {
     private void SetActive(Set newSet) {
 
         foreach (Set oldSet in _sets)
-            oldSet.Pause();
+            if (oldSet != newSet)
+                oldSet.Pause();
 
-        newSet.Resume();
         LastActive = newSet;
+        Resume();
     }
 }

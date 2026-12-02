@@ -34,13 +34,20 @@ public sealed record class Set : ITickable {
 
     }
 
-    public Set Duplicate() => this with {
-        Id = Guid.CreateVersion7(),
-        Elapsed = TimeSpan.Zero,
-        IsActive = false,
-        IsWarmup = false,
-        Notes = null
-    };
+    public Set Duplicate() {
+
+        Set copy = this with {
+
+            Id = Guid.CreateVersion7(),
+            Elapsed = TimeSpan.Zero,
+            IsActive = false,
+            IsWarmup = false,
+            Notes = null
+        };
+
+        copy.SetActive = null;
+        return copy;
+    }
 
     public bool Equals(Set? other)
         => other is not null &&
