@@ -43,9 +43,9 @@ public partial class App : Application {
 
         try {
 
-            using var stream = await FileSystem.OpenAppPackageFileAsync("exercises.json");
+            using var stream = await FileSystem.OpenAppPackageFileAsync("catalog.json");
 
-            ExerciseRegistry.Initialize(stream);
+            CatalogRegistry.Initialize(stream);
 
             await Db.InitializeAsync();
             await _settingsService.InitializeAsync(Db);

@@ -1,9 +1,9 @@
-﻿using System.Collections.Immutable;
+using System.Collections.Immutable;
 
 namespace Lifting.Core;
 
 public readonly record struct MuscleContribution(Muscle Muscle, float Contribution);
-public sealed class ExerciseDefinition(
+public sealed class CatalogDefinition(
     string id,
     string name,
     bool? defaultSeparateSides,

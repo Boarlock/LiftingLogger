@@ -72,7 +72,7 @@ public sealed class Block(Workout parent) : ITickable {
         return newSet.Id;
     }
 
-    public Guid AddSet(ExerciseDefinition def) {
+    public Guid AddSet(CatalogDefinition def) {
 
         Set newSet = new(def, this);
 

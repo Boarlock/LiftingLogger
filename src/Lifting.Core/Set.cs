@@ -18,11 +18,11 @@ public sealed record class Set : ITickable {
     };
 
     public Block Parent { get; }
-    public ExerciseDefinition Definition { get; }
+    public CatalogDefinition Definition { get; }
     public Guid Id { get; init; } = Guid.CreateVersion7();
 
     public Set(
-        ExerciseDefinition definition,
+        CatalogDefinition definition,
         Block parent) {
 
         Parent = parent;

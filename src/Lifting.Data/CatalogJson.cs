@@ -1,10 +1,10 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 using Lifting.Core;
 
 namespace Lifting.Data;
 
-internal sealed class ExerciseJson {
+internal sealed class CatalogJsonEntry {
 
     public string Id { get; set; } = "";
     public string Name { get; set; } = "";
@@ -14,18 +14,25 @@ internal sealed class ExerciseJson {
     public Dictionary<Muscle, int> Muscles { get; set; } = [];
 }
 
-public static class ExerciseCatalogLoader {
+public static class CatalogJson {
 
-    static readonly JsonSerializerOptions Options = new() {
+    static readonly JsonSerializerOptions ReadOptions = new() {
 
         PropertyNameCaseInsensitive = true,
         Converters = { new JsonStringEnumConverter(allowIntegerValues: false) }
     };
 
-    public static Dictionary<string, ExerciseDefinition> Load(Stream stream) {
+    static readonly JsonSerializerOptions WriteOptions = new() {
 
-        var exercises = JsonSerializer.Deserialize<List<ExerciseJson>>(
-            stream, Options)
+        WriteIndented = true,
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase, 
+        Converters = { new JsonStringEnumConverter() }
+    };
+
+    public static Dictionary<string, CatalogDefinition> Load(Stream stream) {
+
+        var exercises = JsonSerializer.Deserialize<List<CatalogJsonEntry>>(
+            stream, ReadOptions)
             ?? throw new InvalidOperationException("Exercise catalogue is empty or invalid.");
 
         return exercises.ToDictionary(
@@ -56,7 +63,7 @@ public static class ExerciseCatalogLoader {
                     return new MuscleContribution(muscle.Key, muscle.Value / 100f);
                 });
 
-                return new ExerciseDefinition(
+                return new CatalogDefinition(
                     exercise.Id,
                     exercise.Name,
                     exercise.DefaultSeparateSides,
@@ -64,4 +71,29 @@ public static class ExerciseCatalogLoader {
                     contributions);
             });
     }
+
+    internal static async Task AppendAsync(string path, CatalogJsonEntry entry) {
+
+        List<CatalogJsonEntry> all = [];
+
+        if (File.Exists(path)) {
+
+            await using var read = File.OpenRead(path);
+            all = await JsonSerializer.DeserializeAsync<List<CatalogJsonEntry>>(read, WriteOptions) ?? [];
+        }
+
+        if (all.Any(e => e.Id == entry.Id))
+            throw new InvalidOperationException($"Exercise '{entry.Id}' already exists.");
+
+        all.Add(entry);
+
+        // Write to a temp file first so a crash mid-write can't corrupt the catalog
+        string temp = path + ".tmp";
+
+        await using (var write = File.Create(temp))
+            await JsonSerializer.SerializeAsync(write, all, WriteOptions);
+
+        File.Move(temp, path, overwrite: true);
+    }
+        
 }

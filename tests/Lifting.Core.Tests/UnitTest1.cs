@@ -1,4 +1,4 @@
-﻿using Lifting.Data;
+using Lifting.Data;
 
 namespace Lifting.Core.Tests;
 
@@ -15,6 +15,6 @@ public class UnitTest1 {
     public void CatalogLoads() {
 
         using var stream = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "exercises.json"));
-        Assert.NotEmpty(ExerciseCatalogLoader.Load(stream));
+        Assert.NotEmpty(Data.CatalogJson.Load(stream));
     }
 }

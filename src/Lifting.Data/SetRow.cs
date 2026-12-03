@@ -51,7 +51,7 @@ internal sealed class SetRow {
         Notes = s.Notes
     };
 
-    public Set ToSet(Block parent) => new(ExerciseRegistry.Get(ExerciseId), parent) {
+    public Set ToSet(Block parent) => new(CatalogRegistry.Get(ExerciseId), parent) {
 
         Id = Id,
         Reps = (RepsLeft, RepsRight),
