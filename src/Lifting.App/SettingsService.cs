@@ -14,8 +14,10 @@ public sealed class SettingsService {
             return;
 
         Current = updated;
+
         CoreContext.ReloadContext(
             defaultWeightUnit: updated.WeightUnit,
+            defaultRest: updated.DefaultRest,
             bodyWeight: updated.BodyWeight);
     }
 }

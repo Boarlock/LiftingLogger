@@ -11,12 +11,13 @@ public sealed class Database(string path) {
 
     public async Task InitializeAsync() {
 
+        await _db.CreateTableAsync<SettingsRow>();
         await _db.CreateTableAsync<WorkoutRow>();
         await _db.CreateTableAsync<BlockRow>();
         await _db.CreateTableAsync<SetRow>();
     }
 
-    public Task SaveAsync(Workout workout)
+    public Task SaveWorkoutAsync(Workout workout)
         => _db.RunInTransactionAsync(db => {
 
             // Clear old children so removed blocks and sets don't linger
@@ -35,7 +36,7 @@ public sealed class Database(string path) {
             }
         });
 
-    public async Task<Workout?> LoadAsync(Guid id) {
+    public async Task<Workout?> LoadWorkoutAsync(Guid id) {
 
         var row = await _db.FindAsync<WorkoutRow>(id);
 

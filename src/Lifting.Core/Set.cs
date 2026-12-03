@@ -65,7 +65,7 @@ public sealed record class Set : ITickable {
 
     // Optional settings down here will take a default
     public WeightUnit WeightUnit { get; set; } = CoreContext.DefaultWeightUnit;
-    public TimeSpan RestDuration { get; set; } // Copied from history, editable per set.
+    public TimeSpan RestDuration { get; set; } = CoreContext.DefaultRest;
     public decimal BodyweightGrams { get; set; } = CoreContext.BodyWeight;
     public bool IsSided { get; set; }
     public bool IsWarmup { get; set; }
@@ -88,11 +88,5 @@ public sealed record class Set : ITickable {
             return;
 
         Elapsed += elapsed;
-    }
-
-    private TimeSpan FindRestDuration() {
-
-        Workout w = Parent.Parent;
-
     }
 }

@@ -26,7 +26,6 @@ public static class MauiProgram {
         var dbPath = Path.Combine(FileSystem.AppDataDirectory, "lifting.db");
         builder.Services.AddSingleton(new Database(dbPath));
         builder.Services.AddSingleton<TickService>();
-
         return builder.Build();
 	}
 }

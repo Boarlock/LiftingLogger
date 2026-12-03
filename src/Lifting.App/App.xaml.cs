@@ -5,8 +5,13 @@ namespace Lifting.App;
 public partial class App : Application {
 
     private readonly Database _db;
+
     private readonly TickService _tickService;
-    public App(Database db, TickService tickService) {
+    private readonly SettingsService _settingsService;
+
+    public App(
+        Database db,
+        TickService tickService) {
 
         InitializeComponent();
         _db = db;
@@ -27,6 +32,7 @@ public partial class App : Application {
         });
 
         InitializeAppAsync(window);
+        AppDomain.CurrentDomain.UnhandledException += DatabaseExceptionHandler;
 
         return window;
     }
@@ -50,6 +56,20 @@ public partial class App : Application {
 
                 Content = new Label { Text = $"Failed to load exercises: {ex.Message}" }
             };
+        }
+    }
+
+    static void DatabaseExceptionHandler(
+        object sender,
+        UnhandledExceptionEventArgs args) {
+
+        Exception e = (Exception)args.ExceptionObject;
+        Console.WriteLine("UnhandledExceptionCaught : " + e.Message);
+        Console.WriteLine("Saving application state and terminating...");
+
+        if (MauiProgram.ActiveWorkout is not null) {
+
+            _db.SaveWorkoutAsync(MauiProgram.ActiveWorkout).Wait();
         }
     }
 }
