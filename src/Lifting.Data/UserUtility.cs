@@ -37,6 +37,6 @@ public static class UserUtility {
             entry.Muscles[muscle.Muscle] = (int)Math.Round(muscle.Contribution * 100);
         }
 
-        await CatalogJson.AppendAsync("catalog.json", entry);
+        await CatalogJson.AppendAsync(CoreContext.UserCatalogPath!, entry);
     }
 }

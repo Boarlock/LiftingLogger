@@ -43,7 +43,7 @@ public partial class App : Application {
 
         try {
 
-            using var stream = await FileSystem.OpenAppPackageFileAsync("catalog.json");
+            using var stream = await FileSystem.OpenAppPackageFileAsync(AppPaths.BuiltInCatalog);
 
             CatalogRegistry.Initialize(stream);
 

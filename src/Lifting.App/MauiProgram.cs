@@ -23,7 +23,7 @@ public static class MauiProgram {
         builder.Logging.AddDebug();
         #endif
 
-        var dbPath = Path.Combine(FileSystem.AppDataDirectory, "lifting.db");
+        var dbPath = AppPaths.Database;
         builder.Services.AddSingleton(new Database(dbPath));
         builder.Services.AddSingleton<SettingsService>();
         builder.Services.AddSingleton<TickService>();

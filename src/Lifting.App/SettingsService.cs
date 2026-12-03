@@ -19,7 +19,8 @@ public sealed class SettingsService {
         CoreContext.ReloadContext(
             defaultWeightUnit: updated.WeightUnit,
             defaultRest: updated.DefaultRest,
-            bodyWeight: updated.BodyWeight);
+            bodyWeight: updated.BodyWeight,
+            AppPaths.UserCatalog);
 
         await App.Db.SaveSettingsAsync(updated);
     }
@@ -30,6 +31,7 @@ public sealed class SettingsService {
         CoreContext.ReloadContext(
             defaultWeightUnit: Current.WeightUnit,
             defaultRest: Current.DefaultRest,
-            bodyWeight: Current.BodyWeight);
+            bodyWeight: Current.BodyWeight,
+            AppPaths.UserCatalog);
     }
 }
