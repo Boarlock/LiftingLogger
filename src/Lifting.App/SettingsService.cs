@@ -1,4 +1,5 @@
 using Lifting.Core;
+using Lifting.Data;
 
 namespace Lifting.App;
 
@@ -19,5 +20,23 @@ public sealed class SettingsService {
             defaultWeightUnit: updated.WeightUnit,
             defaultRest: updated.DefaultRest,
             bodyWeight: updated.BodyWeight);
+
+        try {
+
+            App.Db.SaveSettingsAsync(updated).Wait();
+        }
+        catch (Exception e) {
+
+            System.Diagnostics.Debug.WriteLine("Failed to save settings: " + e.Message);
+        }
+    }
+
+    public async Task InitializeAsync(Database db) {
+
+        Current = await db.LoadSettingsAsync();
+        CoreContext.ReloadContext(
+            defaultWeightUnit: Current.WeightUnit,
+            defaultRest: Current.DefaultRest,
+            bodyWeight: Current.BodyWeight);
     }
 }

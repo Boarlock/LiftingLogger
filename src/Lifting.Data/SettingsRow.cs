@@ -1,12 +1,14 @@
 using Lifting.Core;
+using SQLite;
 
 namespace Lifting.Data;
 
 internal sealed class SettingsRow {
 
-    public WeightUnit WeightUnit { get; init; } 
-    public TimeSpan DefaultRest { get; init; } 
-    public decimal BodyWeight { get; init; }
+    [PrimaryKey] public int Id { get; set; } = 1; // always one row
+    public WeightUnit WeightUnit { get; set; } 
+    public TimeSpan DefaultRest { get; set; } 
+    public decimal BodyWeight { get; set; }
 
     public static SettingsRow From(Settings s) => new() {
 

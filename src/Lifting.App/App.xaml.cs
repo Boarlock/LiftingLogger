@@ -4,18 +4,26 @@ namespace Lifting.App;
 
 public partial class App : Application {
 
-    private readonly Database _db;
+    public static Database Db { get; private set; } = null!;
 
     private readonly TickService _tickService;
     private readonly SettingsService _settingsService;
 
     public App(
         Database db,
+        SettingsService settingsService,
         TickService tickService) {
 
+        ArgumentNullException.ThrowIfNull(db, nameof(db));
+        ArgumentNullException.ThrowIfNull(settingsService, nameof(settingsService));
+        ArgumentNullException.ThrowIfNull(tickService, nameof(tickService));
+
         InitializeComponent();
-        _db = db;
+        Db = db;
         _tickService = tickService;
+        _settingsService = settingsService;
+
+        AppDomain.CurrentDomain.UnhandledException += DatabaseExceptionHandler;
     }
 
     protected override Window CreateWindow(IActivationState? activationState) {
@@ -32,8 +40,6 @@ public partial class App : Application {
         });
 
         InitializeAppAsync(window);
-        AppDomain.CurrentDomain.UnhandledException += DatabaseExceptionHandler;
-
         return window;
     }
 
@@ -43,9 +49,10 @@ public partial class App : Application {
 
             using var stream = await FileSystem.OpenAppPackageFileAsync("exercises.json");
 
-            ExerciseRegistry.Initialize(stream);
+            ExerciseRegistry.InitializeAsync(stream);
 
-            await _db.InitializeAsync();
+            await Db.InitializeAsync();
+            await _settingsService.InitializeAsync(Db);
 
             window.Page = new AppShell();
         }
@@ -64,12 +71,25 @@ public partial class App : Application {
         UnhandledExceptionEventArgs args) {
 
         Exception e = (Exception)args.ExceptionObject;
-        Console.WriteLine("UnhandledExceptionCaught : " + e.Message);
-        Console.WriteLine("Saving application state and terminating...");
+        System.Diagnostics.Debug.WriteLine("UnhandledExceptionCaught : " + e.Message);
+        System.Diagnostics.Debug.WriteLine("Saving application state and terminating...");
 
-        if (MauiProgram.ActiveWorkout is not null) {
+        SaveWorkout();
+        Current?.Quit();
+    }
 
-            _db.SaveWorkoutAsync(MauiProgram.ActiveWorkout).Wait();
+    public static void SaveWorkout() {
+
+        try {
+
+            if (MauiProgram.ActiveWorkout is not null) {
+
+                Db.SaveWorkoutAsync(MauiProgram.ActiveWorkout).Wait();
+            }
+        }
+        catch (Exception ex) {
+
+            System.Diagnostics.Debug.WriteLine("Failed to save workout: " + ex.Message);
         }
     }
 }

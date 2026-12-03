@@ -77,4 +77,10 @@ public sealed class Database(string path) {
 
         return row.ToWorkoutSummary();
     }
+
+    public Task SaveSettingsAsync(Settings s)
+        => _db.InsertOrReplaceAsync(SettingsRow.From(s));
+
+    public async Task<Settings> LoadSettingsAsync()
+        => (await _db.FindAsync<SettingsRow>(1))?.ToSettings() ?? new Settings();
 }

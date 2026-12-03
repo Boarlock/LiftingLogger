@@ -24,5 +24,10 @@ public sealed class TickService {
         _lastTick = now; // always updated, so idle time never counts
 
         MauiProgram.ActiveWorkout?.Tick(elapsed);
+
+        if (now % 60 == 0) {
+
+            App.SaveWorkout();
+        }
     }
 }
