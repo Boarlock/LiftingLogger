@@ -6,6 +6,7 @@ public sealed class TickService {
 
     private readonly IDispatcherTimer _timer;
     private long _lastTick = CoreContext.Time.GetTimestamp();
+    private TimeSpan _sinceSave;
 
     public TickService(IDispatcher dispatcher) {
 
@@ -22,12 +23,14 @@ public sealed class TickService {
         long now = CoreContext.Time.GetTimestamp();
         TimeSpan elapsed = CoreContext.Time.GetElapsedTime(_lastTick, now);
         _lastTick = now; // always updated, so idle time never counts
+        _sinceSave += elapsed;
 
         MauiProgram.ActiveWorkout?.Tick(elapsed);
 
-        if (now % 60 == 0) {
+        if (_sinceSave >= TimeSpan.FromSeconds(60)) {
 
-            App.SaveWorkout();
+            _sinceSave = TimeSpan.Zero;
+            _ = App.SaveWorkoutAsync();
         }
     }
 }

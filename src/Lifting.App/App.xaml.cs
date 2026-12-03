@@ -14,10 +14,6 @@ public partial class App : Application {
         SettingsService settingsService,
         TickService tickService) {
 
-        ArgumentNullException.ThrowIfNull(db, nameof(db));
-        ArgumentNullException.ThrowIfNull(settingsService, nameof(settingsService));
-        ArgumentNullException.ThrowIfNull(tickService, nameof(tickService));
-
         InitializeComponent();
         Db = db;
         _tickService = tickService;
@@ -49,7 +45,7 @@ public partial class App : Application {
 
             using var stream = await FileSystem.OpenAppPackageFileAsync("exercises.json");
 
-            ExerciseRegistry.InitializeAsync(stream);
+            ExerciseRegistry.Initialize(stream);
 
             await Db.InitializeAsync();
             await _settingsService.InitializeAsync(Db);
@@ -74,18 +70,15 @@ public partial class App : Application {
         System.Diagnostics.Debug.WriteLine("UnhandledExceptionCaught : " + e.Message);
         System.Diagnostics.Debug.WriteLine("Saving application state and terminating...");
 
-        SaveWorkout();
-        Current?.Quit();
+        SaveWorkoutAsync().GetAwaiter().GetResult();
     }
 
-    public static void SaveWorkout() {
+    public static async Task SaveWorkoutAsync() {
 
         try {
 
-            if (MauiProgram.ActiveWorkout is not null) {
-
-                Db.SaveWorkoutAsync(MauiProgram.ActiveWorkout).Wait();
-            }
+            if (MauiProgram.ActiveWorkout is { } workout)
+                await Db.SaveWorkoutAsync(workout);
         }
         catch (Exception ex) {
 

@@ -17,24 +17,23 @@ public sealed class Database(string path) {
         await _db.CreateTableAsync<SetRow>();
     }
 
-    public Task SaveWorkoutAsync(Workout workout)
-        => _db.RunInTransactionAsync(db => {
+    public Task SaveWorkoutAsync(Workout workout) {
 
-            // Clear old children so removed blocks and sets don't linger
+        var workoutRow = WorkoutRow.From(workout);
+        var blockRows = workout.Blocks.Select((b, i) => BlockRow.From(b, i)).ToList();
+        var setRows = workout.Blocks.SelectMany(b => b.Sets.Select((s, j) => SetRow.From(s, j))).ToList();
+
+        return _db.RunInTransactionAsync(db => {
+
             db.Execute("DELETE FROM SetRow WHERE BlockId IN " +
                 "(SELECT Id FROM BlockRow WHERE WorkoutId = ?)", workout.Id);
             db.Execute("DELETE FROM BlockRow WHERE WorkoutId = ?", workout.Id);
 
-            db.InsertOrReplace(WorkoutRow.From(workout));
-
-            foreach (var (block, i) in workout.Blocks.Select((b, i) => (b, i))) {
-
-                db.Insert(BlockRow.From(block, i));
-
-                foreach (var (set, j) in block.Sets.Select((s, j) => (s, j)))
-                    db.Insert(SetRow.From(set, j));
-            }
+            db.InsertOrReplace(workoutRow);
+            db.InsertAll(blockRows);
+            db.InsertAll(setRows);
         });
+    }
 
     public async Task<Workout?> LoadWorkoutAsync(Guid id) {
 
