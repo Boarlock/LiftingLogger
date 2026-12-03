@@ -1,13 +1,14 @@
 using Microsoft.Extensions.Logging;
 using Lifting.Core;
+using Lifting.Data;
 
 namespace Lifting.App;
 
 public static class MauiProgram {
 
-    public static Workout? ActiveWorkout;
+    public static Workout? ActiveWorkout { get; set; }
 
-	public static MauiApp CreateMauiApp() {
+    public static MauiApp CreateMauiApp() {
 
 		var builder = MauiApp.CreateBuilder();
 		builder
@@ -22,6 +23,8 @@ public static class MauiProgram {
         builder.Logging.AddDebug();
         #endif
 
+        var dbPath = Path.Combine(FileSystem.AppDataDirectory, "lifting.db");
+        builder.Services.AddSingleton(new Database(dbPath));
         builder.Services.AddSingleton<TickService>();
 
         return builder.Build();

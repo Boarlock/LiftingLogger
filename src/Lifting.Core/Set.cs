@@ -28,8 +28,6 @@ public sealed record class Set : ITickable {
         Parent = parent;
         Definition = definition;
         IsSided = Definition.DefaultSeparateSides ?? false;
-
-
     }
 
     public Set Duplicate() {
@@ -54,6 +52,7 @@ public sealed record class Set : ITickable {
     public override int GetHashCode()
         => Id.GetHashCode();
 
+    // Runtime state
     public event Action<Set>? SetActive;
     public TimeSpan Elapsed { get; internal set; }
     public bool IsActive { get; private set; }
@@ -66,8 +65,8 @@ public sealed record class Set : ITickable {
 
     // Optional settings down here will take a default
     public WeightUnit WeightUnit { get; set; } = CoreContext.DefaultWeightUnit;
-    public TimeSpan? RestDuration { get; set; } // Copied from history, editable per set.
-    public decimal BodyweightGrams { get; set; } // Copied from history, editable per set.
+    public TimeSpan RestDuration { get; set; } // Copied from history, editable per set.
+    public decimal BodyweightGrams { get; set; } = CoreContext.BodyWeight;
     public bool IsSided { get; set; }
     public bool IsWarmup { get; set; }
 
@@ -89,5 +88,11 @@ public sealed record class Set : ITickable {
             return;
 
         Elapsed += elapsed;
+    }
+
+    private TimeSpan FindRestDuration() {
+
+        Workout w = Parent.Parent;
+
     }
 }

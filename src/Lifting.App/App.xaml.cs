@@ -3,14 +3,20 @@ using Lifting.Data;
 namespace Lifting.App;
 
 public partial class App : Application {
-    public App() {
+
+    private readonly Database _db;
+    private readonly TickService _tickService;
+    public App(Database db, TickService tickService) {
 
         InitializeComponent();
+        _db = db;
+        _tickService = tickService;
     }
 
     protected override Window CreateWindow(IActivationState? activationState) {
 
-        var window = new Window(new ContentPage {
+        var window = new Window(
+            new ContentPage {
 
             Content = new ActivityIndicator {
 
@@ -25,13 +31,15 @@ public partial class App : Application {
         return window;
     }
 
-    static async void InitializeAppAsync(Window window) {
+    async void InitializeAppAsync(Window window) {
 
         try {
 
             using var stream = await FileSystem.OpenAppPackageFileAsync("exercises.json");
 
             ExerciseRegistry.Initialize(stream);
+
+            await _db.InitializeAsync();
 
             window.Page = new AppShell();
         }

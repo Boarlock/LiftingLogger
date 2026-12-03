@@ -1,12 +1,21 @@
 
 namespace Lifting.Core;
 
+public readonly record struct WorkoutSummary {
+
+    public Guid TemplateId { get; init; }
+    public Guid Id { get; init; }
+    public string? Name { get; init; }
+
+    public TimeSpan StartedAt { get; init; }
+    public TimeSpan Elapsed { get; init; }
+}
+
 public sealed class Workout : ITickable {
 
     public Guid? TemplateId { get; internal set; }
     public Guid Id { get; init; } = Guid.CreateVersion7();
-    public string Name => _customName
-        ?? "Workout";
+    public string Name => _customName ?? "Workout";
 
     public Workout Repeat() {
 
@@ -25,6 +34,7 @@ public sealed class Workout : ITickable {
     public IReadOnlyList<Block> Blocks => _blocks;
     public Block? LastActive { get; private set;  }
 
+    public TimeSpan StartedAt { get; init; } = DateTime.UtcNow.TimeOfDay;
     public TimeSpan Elapsed { get; internal set; }
     public bool IsActive { get; private set; }
 

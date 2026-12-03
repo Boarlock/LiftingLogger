@@ -34,9 +34,10 @@ public sealed class Block(Workout parent) : ITickable {
 
     public event Action<Block>? BlockActive;
     public TimeSpan Elapsed { get; internal set; }
+    public TimeSpan CurrentRestDuration { get; private set; }
     public bool IsActive { get; private set; }
 
-    private List<Set> _sets = [];
+    private readonly List<Set> _sets = [];
 
     internal string? CustomName => _customName;
     private string? _customName;
@@ -110,6 +111,14 @@ public sealed class Block(Workout parent) : ITickable {
         LastActive?.Resume();
     }
 
+    private void ResumeSet() {
+
+        if (LastActive is null)
+            return;
+
+        LastActive.Resume();
+    }
+
     public void Tick(TimeSpan elapsed) {
 
         if (!IsActive)
@@ -119,6 +128,14 @@ public sealed class Block(Workout parent) : ITickable {
 
         foreach (Set set in _sets)
             set.Tick(elapsed);
+
+        if (CurrentRestDuration > TimeSpan.Zero) {
+
+            CurrentRestDuration -= elapsed;
+
+            if (CurrentRestDuration <= TimeSpan.Zero)
+                ResumeSet();
+        }
     }
 
     private void SetActive(Set newSet) {
@@ -129,5 +146,21 @@ public sealed class Block(Workout parent) : ITickable {
 
         LastActive = newSet;
         Resume();
+    }
+
+    public void NextSet() {
+
+        if (LastActive is null)
+            return;
+
+        int index = _sets.IndexOf(LastActive);
+
+        if (index < 0 || index >= _sets.Count - 1)
+            return;
+
+        Set nextSet = _sets[index + 1];
+        LastActive.Pause();
+        CurrentRestDuration = LastActive.RestDuration;
+        LastActive = nextSet;
     }
 }

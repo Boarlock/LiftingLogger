@@ -9,13 +9,15 @@ internal sealed class WorkoutRow {
     [Indexed] public Guid? TemplateId { get; set; }
     public string? Name { get; set; }
     public TimeSpan Elapsed { get; set; }
+    public TimeSpan StartedAt { get; set; }
 
     public static WorkoutRow From(Workout w) => new() {
 
         Id = w.Id,
         TemplateId = w.TemplateId,
         Name = w.CustomName,
-        Elapsed = w.Elapsed
+        Elapsed = w.Elapsed,
+        StartedAt = w.StartedAt
     };
 
     public Workout ToWorkout() {
@@ -24,10 +26,23 @@ internal sealed class WorkoutRow {
 
             Id = Id,
             TemplateId = TemplateId,
-            Elapsed = Elapsed
+            Elapsed = Elapsed,
+            StartedAt = StartedAt
         };
 
         workout.Rename(Name);
         return workout;
+    }
+
+    public WorkoutSummary ToWorkoutSummary() {
+
+        return new WorkoutSummary {
+
+            TemplateId = TemplateId ?? Id,
+            Id = Id,
+            Name = Name,
+            StartedAt = StartedAt,
+            Elapsed = Elapsed
+        };
     }
 }
