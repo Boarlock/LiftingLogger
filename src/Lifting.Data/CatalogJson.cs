@@ -1,10 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
 using Lifting.Core;
-
-using Serializer = System.Text.Json.JsonSerializer;
 
 namespace Lifting.Data;
 
@@ -33,51 +29,65 @@ public static class CatalogJson {
         Converters = { new JsonStringEnumConverter() }
     };
 
-    public static Dictionary<string, CatalogDefinition> Load(Stream defaultStream, Stream userStream) {
+    public static Dictionary<string, CatalogDefinition> Load(Stream defaultStream, Stream? userStream = null) {
 
-        var defaultCatalog = Serializer.Deserialize<List<CatalogJsonEntry>>(
-            defaultStream, ReadOptions)
+        var builtIn = JsonSerializer.Deserialize<List<CatalogJsonEntry>>(defaultStream, ReadOptions)
             ?? throw new InvalidOperationException("Exercise catalogue is empty or invalid.");
 
-        var userCatalog = Serializer.Deserialize<List<CatalogJsonEntry>>(
-            userStream, ReadOptions)
-            ?? throw new InvalidOperationException("User exercise catalogue is empty or invalid.");
+        var result = builtIn.ToDictionary(e => e.Id, ToDefinition);
 
-        return defaultCatalog.ToDictionary(
-            exercise => exercise.Id,
-            exercise => {
+        if (userStream is null)
+            return result;
 
-                if (string.IsNullOrWhiteSpace(exercise.Id))
-                    throw new InvalidDataException("An exercise has no ID.");
+        try {
 
-                if (string.IsNullOrWhiteSpace(exercise.Name))
-                    throw new InvalidDataException($"Exercise '{exercise.Id}' has no name.");
+            var user = JsonSerializer.Deserialize<List<CatalogJsonEntry>>(userStream, ReadOptions) ?? [];
 
-                if (exercise.LoadType is LoadType.None)
-                    throw new InvalidDataException($"Exercise '{exercise.Id}' has no loadType.");
+            foreach (var entry in user)
+                if (!result.ContainsKey(entry.Id)) // built-in wins on a clash
+                    result[entry.Id] = ToDefinition(entry);
+        }
+        catch (Exception ex) when (ex is JsonException or InvalidDataException) {
 
-                bool supportsSides = exercise.LoadType is
-                    LoadType.PerSide or LoadType.BodyweightSided;
+            // A damaged user file shouldn't stop the app from starting
+            System.Diagnostics.Debug.WriteLine("User catalog ignored: " + ex.Message);
+        }
 
-                if (supportsSides != exercise.DefaultSeparateSides.HasValue)
-                    throw new InvalidDataException($"Exercise '{exercise.Id}' has invalid defaultSeparateSides.");
+        return result;
+    }
 
-                var contributions = exercise.Muscles.Select(muscle => {
+    private static CatalogDefinition ToDefinition(CatalogJsonEntry exercise) {
 
-                    if (muscle.Value is < 0 or > 100)
-                        throw new InvalidDataException(
-                            $"Invalid contribution for {muscle.Key} in {exercise.Id}.");
+        if (string.IsNullOrWhiteSpace(exercise.Id))
+            throw new InvalidDataException("An exercise has no ID.");
 
-                    return new MuscleContribution(muscle.Key, muscle.Value / 100f);
-                });
+        if (string.IsNullOrWhiteSpace(exercise.Name))
+            throw new InvalidDataException($"Exercise '{exercise.Id}' has no name.");
 
-                return new CatalogDefinition(
-                    exercise.Id,
-                    exercise.Name,
-                    exercise.DefaultSeparateSides,
-                    exercise.LoadType,
-                    contributions);
-            });
+        if (exercise.LoadType is LoadType.None)
+            throw new InvalidDataException($"Exercise '{exercise.Id}' has no loadType.");
+
+        bool supportsSides = exercise.LoadType is
+            LoadType.PerSide or LoadType.BodyweightSided;
+
+        if (supportsSides != exercise.DefaultSeparateSides.HasValue)
+            throw new InvalidDataException($"Exercise '{exercise.Id}' has invalid defaultSeparateSides.");
+
+        var contributions = exercise.Muscles.Select(muscle => {
+
+            if (muscle.Value is < 0 or > 100)
+                throw new InvalidDataException(
+                    $"Invalid contribution for {muscle.Key} in {exercise.Id}.");
+
+            return new MuscleContribution(muscle.Key, muscle.Value / 100f);
+        });
+
+        return new CatalogDefinition(
+                exercise.Id,
+                exercise.Name,
+                exercise.DefaultSeparateSides,
+                exercise.LoadType,
+                contributions);
     }
 
     internal static async Task AppendAsync(string path, CatalogJsonEntry entry) {
@@ -87,7 +97,7 @@ public static class CatalogJson {
         if (File.Exists(path)) {
 
             await using var read = File.OpenRead(path);
-            all = await Serializer.DeserializeAsync<List<CatalogJsonEntry>>(read, ReadOptions) ?? [];
+            all = await JsonSerializer.DeserializeAsync<List<CatalogJsonEntry>>(read, ReadOptions) ?? [];
         }
 
         if (all.Any(e => e.Id == entry.Id))
@@ -99,7 +109,7 @@ public static class CatalogJson {
         string temp = path + ".tmp";
 
         await using (var write = File.Create(temp))
-            await Serializer.SerializeAsync(write, all, WriteOptions);
+            await JsonSerializer.SerializeAsync(write, all, WriteOptions);
 
         File.Move(temp, path, overwrite: true);
     }
