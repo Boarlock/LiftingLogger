@@ -13,7 +13,10 @@ public static class UserUtility {
         bool? defaultSeparateSides = null,
         params MuscleCatalogDefinition[] muscles) {
 
-        string cleaned = Regex.Replace(name, @"[^a-zA-Z0-9-]", "").ToLower().Replace(' ', '-');
+        string cleaned = Regex.Replace(name.Trim().ToLower().Replace(' ', '-'), @"[^a-z0-9-]", "");
+
+        if (cleaned.Length == 0)
+            throw new ArgumentException("Name must contain letters or digits.", nameof(name));
 
         var entry = new CatalogJsonEntry {
 
@@ -23,6 +26,9 @@ public static class UserUtility {
             DefaultSeparateSides = defaultSeparateSides,
         };
 
+        if (CatalogRegistry.Contains(entry.Id))
+            throw new InvalidOperationException($"Exercise '{entry.Id}' already exists.");
+
         foreach (var muscle in muscles) {
 
             if (muscle.Contribution is < 0 or > 1)
@@ -30,9 +36,6 @@ public static class UserUtility {
 
             if (entry.Muscles.ContainsKey(muscle.Muscle))
                 throw new ArgumentException($"Duplicate contribution for {muscle.Muscle}.", nameof(muscles));
-
-            if (CatalogRegistry.Get(entry.Id) != null)
-                throw new InvalidOperationException($"Exercise '{entry.Id}' already exists.");
 
             entry.Muscles[muscle.Muscle] = (int)Math.Round(muscle.Contribution * 100);
         }

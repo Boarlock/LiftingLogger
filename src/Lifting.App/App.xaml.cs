@@ -20,6 +20,9 @@ public partial class App : Application {
         _settingsService = settingsService;
 
         AppDomain.CurrentDomain.UnhandledException += DatabaseExceptionHandler;
+
+        if (!File.Exists(AppPaths.UserCatalog))
+            File.WriteAllText(AppPaths.UserCatalog, "{}");
     }
 
     protected override Window CreateWindow(IActivationState? activationState) {
@@ -43,9 +46,10 @@ public partial class App : Application {
 
         try {
 
-            using var stream = await FileSystem.OpenAppPackageFileAsync(AppPaths.BuiltInCatalog);
+            using var defaultStream = await FileSystem.OpenAppPackageFileAsync(AppPaths.BuiltInCatalog);
+            using var userStream = await FileSystem.OpenAppPackageFileAsync(AppPaths.UserCatalog);
 
-            CatalogRegistry.Initialize(stream);
+            CatalogRegistry.Initialize(defaultStream, userStream);
 
             await Db.InitializeAsync();
             await _settingsService.InitializeAsync(Db);

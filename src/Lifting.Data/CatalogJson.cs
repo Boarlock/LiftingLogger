@@ -1,6 +1,10 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using Lifting.Core;
+
+using Serializer = System.Text.Json.JsonSerializer;
 
 namespace Lifting.Data;
 
@@ -29,13 +33,17 @@ public static class CatalogJson {
         Converters = { new JsonStringEnumConverter() }
     };
 
-    public static Dictionary<string, CatalogDefinition> Load(Stream stream) {
+    public static Dictionary<string, CatalogDefinition> Load(Stream defaultStream, Stream userStream) {
 
-        var exercises = JsonSerializer.Deserialize<List<CatalogJsonEntry>>(
-            stream, ReadOptions)
+        var defaultCatalog = Serializer.Deserialize<List<CatalogJsonEntry>>(
+            defaultStream, ReadOptions)
             ?? throw new InvalidOperationException("Exercise catalogue is empty or invalid.");
 
-        return exercises.ToDictionary(
+        var userCatalog = Serializer.Deserialize<List<CatalogJsonEntry>>(
+            userStream, ReadOptions)
+            ?? throw new InvalidOperationException("User exercise catalogue is empty or invalid.");
+
+        return defaultCatalog.ToDictionary(
             exercise => exercise.Id,
             exercise => {
 
@@ -79,7 +87,7 @@ public static class CatalogJson {
         if (File.Exists(path)) {
 
             await using var read = File.OpenRead(path);
-            all = await JsonSerializer.DeserializeAsync<List<CatalogJsonEntry>>(read, WriteOptions) ?? [];
+            all = await Serializer.DeserializeAsync<List<CatalogJsonEntry>>(read, ReadOptions) ?? [];
         }
 
         if (all.Any(e => e.Id == entry.Id))
@@ -91,7 +99,7 @@ public static class CatalogJson {
         string temp = path + ".tmp";
 
         await using (var write = File.Create(temp))
-            await JsonSerializer.SerializeAsync(write, all, WriteOptions);
+            await Serializer.SerializeAsync(write, all, WriteOptions);
 
         File.Move(temp, path, overwrite: true);
     }

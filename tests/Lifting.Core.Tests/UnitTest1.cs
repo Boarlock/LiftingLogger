@@ -14,7 +14,7 @@ public class UnitTest1 {
     [Fact]
     public void CatalogLoads() {
 
-        using var stream = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "exercises.json"));
+        using var stream = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "exercise.json"));
         Assert.NotEmpty(Data.CatalogJson.Load(stream));
     }
 }

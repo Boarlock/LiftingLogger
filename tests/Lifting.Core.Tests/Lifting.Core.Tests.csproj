@@ -24,7 +24,7 @@
   </ItemGroup>
 	
   <ItemGroup>
-	<None Include="..\..\src\Lifting.App\Resources\Raw\exercises.json"
+	<None Include="..\..\src\Lifting.App\Resources\Raw\exercise.json"
 	  Link="exercises.json"
 	  CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
