@@ -9,20 +9,21 @@ public readonly record struct WorkoutSummary {
 
     public TimeSpan StartedAt { get; init; }
     public TimeSpan Elapsed { get; init; }
+    public List<Block> Blocks { get; init; }
 }
 
 public sealed class Workout : ITickable {
 
     public Guid? TemplateId { get; internal set; }
     public Guid Id { get; init; } = Guid.CreateVersion7();
-    public string Name => _customName ?? "Workout";
+    public string Name => CustomName ?? "Workout";
 
     public Workout Repeat() {
 
         Workout copy = new() {
 
             TemplateId = TemplateId ?? Id,
-            _customName = _customName
+            CustomName = CustomName
         };
 
         foreach (Block block in _blocks.Select(b => b.CopyTo(copy)).ToList())
@@ -40,10 +41,9 @@ public sealed class Workout : ITickable {
 
     private readonly List<Block> _blocks = [];
 
-    internal string? CustomName => _customName;
-    private string? _customName;
+    internal string? CustomName {  get; private set; }
 
-    public void Rename(string? name) => _customName = name; // null restores the automatic name
+    public void Rename(string? name) => CustomName = name; // null restores the automatic name
     internal void Attach(Block block) {
 
         _blocks.Add(block);

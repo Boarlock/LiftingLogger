@@ -21,7 +21,7 @@ internal sealed class SetRow {
     public decimal ModifierRight { get; set; }
 
     public WeightUnit WeightUnit { get; set; }
-    public TimeSpan? RestDuration { get; set; }
+    public TimeSpan RestDuration { get; set; }
     public TimeSpan Elapsed { get; set; }
     public decimal BodyweightGrams { get; set; }
     public bool IsSided { get; set; }

@@ -67,16 +67,6 @@ public sealed class Database(string path) {
         return workout;
     }
 
-    public async Task<WorkoutSummary?> GetHistoryAsync(Guid id) {
-
-        var row = await _db.FindAsync<WorkoutRow>(id);
-
-        if (row is null)
-            return null;
-
-        return row.ToWorkoutSummary();
-    }
-
     public Task SaveSettingsAsync(Settings s)
         => _db.InsertOrReplaceAsync(SettingsRow.From(s));
 

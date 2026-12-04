@@ -113,5 +113,4 @@ public static class CatalogJson {
 
         File.Move(temp, path, overwrite: true);
     }
-        
 }
