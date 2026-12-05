@@ -9,7 +9,7 @@ internal sealed class WorkoutRow {
     [Indexed] public Guid? TemplateId { get; set; }
     public string? Name { get; set; }
     public TimeSpan Elapsed { get; set; }
-    public TimeSpan StartedAt { get; set; }
+    public DateTimeOffset StartedAt { get; set; }
 
     public static WorkoutRow From(Workout w) => new() {
 
@@ -32,17 +32,5 @@ internal sealed class WorkoutRow {
 
         workout.Rename(Name);
         return workout;
-    }
-
-    public WorkoutSummary ToWorkoutSummary() {
-
-        return new WorkoutSummary {
-
-            TemplateId = TemplateId ?? Id,
-            Id = Id,
-            Name = Name,
-            StartedAt = StartedAt,
-            Elapsed = Elapsed
-        };
     }
 }

@@ -24,11 +24,6 @@ public sealed class Block(Workout parent) : ITickable {
             ? "Empty"
             : string.Join(" + ", _sets.Select(s => s.Definition.Name).Distinct()));
 
-    public IReadOnlyDictionary<MuscleGroup, float> Groups => _sets
-        .SelectMany(s => s.Definition.Contributions)
-        .GroupBy(c => CalculationUtility.GetGroup(c.Muscle))
-        .ToDictionary(g => g.Key, g => g.Max(c => c.Contribution));
-
     public IReadOnlyList<Set> Sets => _sets;
     public Set? LastActive { get; private set; }
 

@@ -17,6 +17,7 @@ public sealed class SettingsService {
         Current = updated;
 
         CoreContext.ReloadContext(
+            catalogs: CatalogRegistry.GetAll(),
             defaultWeightUnit: updated.WeightUnit,
             defaultRest: updated.DefaultRest,
             bodyWeight: updated.BodyWeight,
@@ -29,6 +30,7 @@ public sealed class SettingsService {
 
         Current = await db.LoadSettingsAsync();
         CoreContext.ReloadContext(
+            catalogs: CatalogRegistry.GetAll(),
             defaultWeightUnit: Current.WeightUnit,
             defaultRest: Current.DefaultRest,
             bodyWeight: Current.BodyWeight,

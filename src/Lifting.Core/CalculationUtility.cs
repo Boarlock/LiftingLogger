@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Numerics;
 
 namespace Lifting.Core;
@@ -106,18 +107,10 @@ public static class CalculationUtility {
             Muscle.LateralCalves or
             Muscle.Soleus or
             Muscle.TibialisAnterior
-                => MuscleGroup.LowerLegs
+                => MuscleGroup.LowerLegs,
+
+            _ => MuscleGroup.None
         };
-    }
-
-    public static (decimal, decimal) TotalReps(params Set[] sets) {
-
-        var total = (0m, 0m);
-
-        foreach (Set set in sets)
-            total = Add(total, set.Reps);
-
-        return total;
     }
 
     public static (decimal, decimal) TotalVolume(Set set)
@@ -141,6 +134,25 @@ public static class CalculationUtility {
                 EstimateSide(load.Right, set.Reps.Right, set.WeightUnit));
     }
 
+    public static (decimal Left, decimal Right) EffectiveWeight(Set set)
+        => set.Definition.LoadType switch {
+
+            LoadType.Total or LoadType.PerSide
+                => ToGrams(set.Weight, set.WeightUnit),
+            LoadType.Bodyweight or LoadType.BodyweightSided
+                => AddBodyweight(ToGrams(set.WeightModifier, set.WeightUnit), set.BodyweightGrams),
+            LoadType.None
+                => throw new InvalidOperationException("Exercise has no load type.")
+        };
+
+    public static ImmutableArray<MuscleContribution> GroupContribution(Set set) {
+
+        if (!CoreContext.Catalogs.TryGetValue(set.Definition.Id, out var definition))
+            return ImmutableArray<MuscleContribution>.Empty;
+
+        return ImmutableArray.CreateRange(definition.Contributions.Select(c => c).Distinct());
+    }
+
     private static int EstimateSide(decimal grams, decimal reps, WeightUnit unit) {
 
         if (reps < 1)
@@ -153,17 +165,6 @@ public static class CalculationUtility {
         // Round first so 224.9994 lb doesn't floor to 224
         return (int)Math.Floor(Math.Round(FromGrams(oneRepMax, unit), 2));
     }
-
-    public static (decimal Left, decimal Right) EffectiveWeight(Set set)
-        => set.Definition.LoadType switch {
-
-        LoadType.Total or LoadType.PerSide
-            => ToGrams(set.Weight, set.WeightUnit),
-        LoadType.Bodyweight or LoadType.BodyweightSided
-            => AddBodyweight(ToGrams(set.WeightModifier, set.WeightUnit), set.BodyweightGrams),
-        LoadType.None
-            => throw new InvalidOperationException("Exercise has no load type.")
-    };
 
     private static (decimal, decimal) AddBodyweight(
     (decimal Left, decimal Right) modifier,

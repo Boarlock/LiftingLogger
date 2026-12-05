@@ -5,6 +5,7 @@ public enum LoadType { None = 0, Total, PerSide, Bodyweight, BodyweightSided }
 
 public enum MuscleGroup {
 
+    None  = 0,
     Chest,
     Back,
     Shoulders,
@@ -17,6 +18,7 @@ public enum MuscleGroup {
 
 public enum Muscle {
 
+    None = 0,
     ClavicularHead,
     SternalHead,
     CostalHead,

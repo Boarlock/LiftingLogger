@@ -67,6 +67,18 @@ public sealed class Database(string path) {
         return workout;
     }
 
+    public async Task<WorkoutSummary?> GetSummaryAsync(Guid id) {
+
+        var workout = await LoadWorkoutAsync(id);
+
+        if (workout is null)
+            return null;
+
+        var count = await _db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM WorkoutRow WHERE TemplateId = ? OR Id = ?", workout.TemplateId, workout.TemplateId);
+
+        return WorkoutSummary.From(workout, count);
+    }
+
     public Task SaveSettingsAsync(Settings s)
         => _db.InsertOrReplaceAsync(SettingsRow.From(s));
 
