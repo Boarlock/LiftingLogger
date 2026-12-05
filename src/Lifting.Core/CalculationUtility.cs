@@ -3,6 +3,92 @@ using System.Numerics;
 
 namespace Lifting.Core;
 
+public readonly record struct WeightPlate {
+
+    private decimal Weight { get; init; }
+
+    public readonly decimal Grams { get; init; }
+    public WeightUnit Unit { get; init; }
+
+    public WeightPlate(decimal weight, WeightUnit unit) {
+
+        if (Normalize(weight, unit) is 0m)
+            return;
+
+        Weight = weight;
+        Unit = unit;
+
+        Grams = unit switch {
+
+            WeightUnit.Pounds => weight * 453.59237m,
+            WeightUnit.Kilos => weight * 1000m,
+            _ => throw new ArgumentOutOfRangeException(nameof(unit))
+        };
+    }
+
+    // Plates are normalized to the nearest available plate size, plates are placed on both sides of the barbell, so the weight is halved for each side.
+    private static decimal Normalize(decimal Weight, WeightUnit Unit) {
+
+        if (Weight <= 0)
+            return 0m;
+
+        if (Unit is WeightUnit.Pounds) {
+
+            if (Weight is > 110m)
+                return 55m;
+
+            if (Weight is > 90m)
+                return 45m;
+
+            if (Weight is > 70m)
+                return 35m;
+
+            if (Weight is > 50m)
+                return 25m;
+
+            if (Weight is > 30m)
+                return 15m;
+
+            if (Weight is > 20m)
+                return 10m;
+
+            if (Weight is > 10m)
+                return 5m;
+
+            if (Weight is > 5m)
+                return 2.5m;
+
+            return 0m;
+        }
+
+        if (Weight > 100m)
+            return 50m;
+
+        if (Weight > 50m)
+            return 25m;
+
+        if (Weight > 40m)
+            return 20m;
+
+        if (Weight > 30m)
+            return 15m;
+
+        if (Weight > 20m)
+            return 10m;
+
+        if (Weight > 10m)
+            return 5m;
+
+        if (Weight > 5m)
+            return 2.5m;
+
+        if (Weight > 2.5m)
+            return 1.25m;
+
+        return 0m;
+    }
+}
+
 public static class CalculationUtility {
     private const decimal PoundsToGrams = 453.59237m;
 
@@ -147,6 +233,43 @@ public static class CalculationUtility {
 
     public static ImmutableArray<MuscleContribution> GroupContribution(Set set)
         => set.Definition.Contributions;
+
+    public static Dictionary<WeightPlate, int> GetPlatesForWeight(decimal grams, WeightUnit unit, decimal? barbellWeight = null) {
+
+        decimal actualBarbellWeight = barbellWeight ?? unit switch {
+
+            WeightUnit.Pounds => 20m * PoundsToGrams,
+            WeightUnit.Kilos => 20m * 1000m,
+            _ => throw new ArgumentOutOfRangeException(nameof(unit))
+        };
+
+        grams -= actualBarbellWeight;
+
+        if (grams < 0)
+            throw new ArgumentOutOfRangeException(nameof(grams), "Weight is less than the barbell weight.");
+
+        var plates = new Dictionary<WeightPlate, int>();
+
+        while (true) {
+
+            WeightPlate plate = unit switch {
+
+                WeightUnit.Pounds => new WeightPlate(grams, unit),
+                WeightUnit.Kilos => new WeightPlate(grams, unit),
+                _ => throw new ArgumentOutOfRangeException(nameof(unit))
+            };
+
+            if (plate.Grams <= 0)
+                break;
+
+            if (!plates.TryAdd(plate, 1))
+                plates[plate] += 1;
+
+            grams -= plate.Grams;
+        }
+
+        return plates;
+    }
 
     private static int EstimateSide(decimal grams, decimal reps, WeightUnit unit) {
 
