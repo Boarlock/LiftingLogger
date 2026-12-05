@@ -70,4 +70,16 @@
 	  <ProjectReference Include="..\Lifting.Data\Lifting.Data.csproj" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Compile Update="WorkoutSummary.xaml.cs">
+	    <DependentUpon>WorkoutSummary.xaml</DependentUpon>
+	  </Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiXaml Update="WorkoutSummary.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	</ItemGroup>
+
 </Project>
