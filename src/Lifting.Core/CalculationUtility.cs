@@ -145,13 +145,8 @@ public static class CalculationUtility {
                 => throw new InvalidOperationException("Exercise has no load type.")
         };
 
-    public static ImmutableArray<MuscleContribution> GroupContribution(Set set) {
-
-        if (!CoreContext.Catalogs.TryGetValue(set.Definition.Id, out var definition))
-            return ImmutableArray<MuscleContribution>.Empty;
-
-        return ImmutableArray.CreateRange(definition.Contributions.Select(c => c).Distinct());
-    }
+    public static ImmutableArray<MuscleContribution> GroupContribution(Set set)
+        => set.Definition.Contributions;
 
     private static int EstimateSide(decimal grams, decimal reps, WeightUnit unit) {
 

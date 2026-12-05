@@ -74,7 +74,10 @@ public sealed class Database(string path) {
         if (workout is null)
             return null;
 
-        var count = await _db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM WorkoutRow WHERE TemplateId = ? OR Id = ?", workout.TemplateId, workout.TemplateId);
+        var count = await (_db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM WorkoutRow WHERE TemplateId = ? OR Id = ?",
+            workout.TemplateId, workout.TemplateId) is var c && c is not null
+            ? c
+            : Task.FromResult(1));
 
         return WorkoutSummary.From(workout, count);
     }
