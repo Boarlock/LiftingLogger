@@ -5,11 +5,13 @@ using SQLite;
 
 namespace Lifting.Data;
 
-public sealed class Database(string path) {
+public static class Database {
 
-    private readonly SQLiteAsyncConnection _db = new(path);
+    private static SQLiteAsyncConnection _db;
 
-    public async Task InitializeAsync() {
+    public static async Task InitializeAsync(string path) {
+
+        _db = new SQLiteAsyncConnection(path);
 
         await _db.CreateTableAsync<SettingsRow>();
         await _db.CreateTableAsync<WorkoutRow>();
@@ -17,13 +19,13 @@ public sealed class Database(string path) {
         await _db.CreateTableAsync<SetRow>();
     }
 
-    public Task SaveWorkoutAsync(Workout workout) {
+    public static async Task SaveWorkoutAsync(Workout workout) {
 
         var workoutRow = WorkoutRow.From(workout);
         var blockRows = workout.Blocks.Select((b, i) => BlockRow.From(b, i)).ToList();
         var setRows = workout.Blocks.SelectMany(b => b.Sets.Select((s, j) => SetRow.From(s, j))).ToList();
 
-        return _db.RunInTransactionAsync(db => {
+        await _db.RunInTransactionAsync(db => {
 
             db.Execute("DELETE FROM SetRow WHERE BlockId IN " +
                 "(SELECT Id FROM BlockRow WHERE WorkoutId = ?)", workout.Id);
@@ -35,7 +37,7 @@ public sealed class Database(string path) {
         });
     }
 
-    public async Task<Workout?> LoadWorkoutAsync(Guid id) {
+    public static async Task<Workout?> LoadWorkoutAsync(Guid id) {
 
         var row = await _db.FindAsync<WorkoutRow>(id);
 
@@ -67,7 +69,7 @@ public sealed class Database(string path) {
         return workout;
     }
 
-    public async Task<WorkoutSummary?> GetSummaryAsync(Guid id) {
+    public static async Task<WorkoutSummary?> GetSummaryAsync(Guid id) {
 
         var workout = await LoadWorkoutAsync(id);
 
@@ -82,9 +84,26 @@ public sealed class Database(string path) {
         return WorkoutSummary.From(workout, count);
     }
 
-    public Task SaveSettingsAsync(Settings s)
-        => _db.InsertOrReplaceAsync(SettingsRow.From(s));
+    public static async Task<List<RecentWorkoutEntry>> GetRecentWorkoutsAsync(int count) {
 
-    public async Task<Settings> LoadSettingsAsync()
+        var rows = await _db.Table<WorkoutRow>()
+            .OrderByDescending(w => w.StartedAt)
+            .Take(count)
+            .ToListAsync();
+
+        var summaries = new List<RecentWorkoutEntry>();
+
+        foreach (var row in rows) {
+
+            summaries.Add(new RecentWorkoutEntry(row.Name, row.StartedAt, row.Elapsed));
+        }
+
+        return summaries;
+    }
+
+    public static async Task SaveSettingsAsync(Settings s)
+        => await _db.InsertOrReplaceAsync(SettingsRow.From(s));
+
+    public static async Task<Settings> LoadSettingsAsync()
         => (await _db.FindAsync<SettingsRow>(1))?.ToSettings() ?? new Settings();
 }

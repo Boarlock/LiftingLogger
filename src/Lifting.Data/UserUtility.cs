@@ -3,9 +3,17 @@ using System.Text.RegularExpressions;
 
 namespace Lifting.Data;
 
+public sealed class RecentWorkoutEntry(string name, DateTimeOffset offset, TimeSpan elapsed) {
+    public string Name { get; init; } = name;
+    public string Date { get; init; } = offset.ToString("MMM dd, yyyy");
+    public string Elapsed { get; init; } = $"{elapsed.Hours}h {elapsed.Minutes}m";
+}
 public record struct MuscleCatalogDefinition(Muscle Muscle, float Contribution);
 
 public static class UserUtility {
+
+    public static async Task<List<RecentWorkoutEntry>> GetRecentWorkoutsAsync()
+        => await Database.GetRecentWorkoutsAsync(3);
 
     public static async Task AddToCatalog(
         string name,
