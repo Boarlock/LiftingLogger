@@ -24,7 +24,6 @@ public static class MauiProgram {
         #endif
 
         var dbPath = AppPaths.Database;
-        builder.Services.AddSingleton(new Database(dbPath));
         builder.Services.AddSingleton<SettingsService>();
         builder.Services.AddSingleton<TickService>();
         return builder.Build();

@@ -23,12 +23,12 @@ public sealed class SettingsService {
             bodyWeight: updated.BodyWeight,
             AppPaths.UserCatalog);
 
-        await App.Db.SaveSettingsAsync(updated);
+        await Database.SaveSettingsAsync(updated);
     }
 
-    public async Task InitializeAsync(Database db) {
+    public async Task InitializeAsync() {
 
-        Current = await db.LoadSettingsAsync();
+        Current = await Database.LoadSettingsAsync();
         CoreContext.ReloadContext(
             catalogs: CatalogRegistry.GetAll(),
             defaultWeightUnit: Current.WeightUnit,

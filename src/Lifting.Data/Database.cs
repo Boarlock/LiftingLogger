@@ -7,7 +7,7 @@ namespace Lifting.Data;
 
 public static class Database {
 
-    private static SQLiteAsyncConnection _db;
+    private static SQLiteAsyncConnection _db = null!;
 
     public static async Task InitializeAsync(string path) {
 
@@ -76,8 +76,10 @@ public static class Database {
         if (workout is null)
             return null;
 
+        Guid commonId = workout.TemplateId ?? workout.Id;
+
         var count = await (_db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM WorkoutRow WHERE TemplateId = ? OR Id = ?",
-            workout.TemplateId, workout.TemplateId) is var c && c is not null
+            commonId, commonId) is var c && c is not null
             ? c
             : Task.FromResult(1));
 
@@ -95,7 +97,7 @@ public static class Database {
 
         foreach (var row in rows) {
 
-            summaries.Add(new RecentWorkoutEntry(row.Name, row.StartedAt, row.Elapsed));
+            summaries.Add(new RecentWorkoutEntry(row.Name ?? "Workout", row.StartedAt, row.Elapsed));
         }
 
         return summaries;

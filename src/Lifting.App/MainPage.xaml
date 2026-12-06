@@ -1,6 +1,6 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:local="clr-namespace:Lifting.Data"
+             xmlns:data="clr-namespace:Lifting.Data;assembly=Lifting.Data"
              x:Class="Lifting.App.MainPage"
              BackgroundColor="#191f2a">
 
@@ -33,16 +33,12 @@
             <Label Grid.Column="2" VerticalOptions="Center" Text="View All &gt;" FontFamily="SansSerif" FontSize="14" HorizontalTextAlignment="Center" TextColor="#3366CC" />
         </Grid>
 
-        <Grid ColumnDefinitions="*" RowDefinitions="*,4*,3*" HeightRequest="55" Margin="10,0,10,10">
-            <Border Grid.RowSpan="3" Stroke="#30363D" StrokeShape="RoundRectangle 10" StrokeThickness="1" />
-        </Grid>
-
         <VerticalStackLayout x:Name="WorkoutList">
             <BindableLayout.ItemTemplate>
-                <DataTemplate x:DataType="local:RecentWorkoutEntry">
+                <DataTemplate x:DataType="data:RecentWorkoutEntry">
                     <Grid ColumnDefinitions="2*,8*,*" HeightRequest="55" Margin="10,0,10,10" RowDefinitions="*,*">
                         <Border Background="#242a37" Grid.ColumnSpan="3" Grid.RowSpan="2" Stroke="#303745" StrokeShape="RoundRectangle 10" StrokeThickness="1" />
-                        <Image Grid.Column="0" Grid.RowSpan="2" Source="" />
+                        <Image Grid.Column="0" Grid.RowSpan="2" Source="recentworkout_icon.png" />
                         <Label Grid.Column="1" Grid.Row="0" VerticalOptions="Center" Text="{Binding Name}" FontFamily="SansSerif" FontSize="16" HorizontalTextAlignment="Start" TextColor="#f5f5f7" MaxLines="1" LineBreakMode="TailTruncation" />
                         <Label Grid.Column="1" Grid.Row="1" VerticalOptions="Center" Text="{Binding DateTime}" FontFamily="SansSerif" FontSize="14" HorizontalTextAlignment="Start" TextColor="#8B949E" />
                         <Label Grid.Column="2" Grid.RowSpan="2" VerticalOptions="Center" Text="&gt;" FontFamily="SansSerif" FontSize="18" FontAttributes="Bold" HorizontalTextAlignment="Center" TextColor="#8B949E" />

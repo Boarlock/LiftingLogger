@@ -4,18 +4,14 @@ namespace Lifting.App;
 
 public partial class App : Application {
 
-    public static Database Db { get; private set; } = null!;
-
     private readonly TickService _tickService;
     private readonly SettingsService _settingsService;
 
     public App(
-        Database db,
         SettingsService settingsService,
         TickService tickService) {
 
         InitializeComponent();
-        Db = db;
         _tickService = tickService;
         _settingsService = settingsService;
 
@@ -48,8 +44,9 @@ public partial class App : Application {
 
             CatalogRegistry.Initialize(defaultStream, userStream);
 
-            await Db.InitializeAsync();
-            await _settingsService.InitializeAsync(Db);
+            await Database.InitializeAsync(AppPaths.Database);
+            await UserUtility.SeedTestWorkoutsAsync(); // TODO: Remove this line in production
+            await _settingsService.InitializeAsync();
 
             window.Page = new AppShell();
         }
@@ -79,7 +76,7 @@ public partial class App : Application {
         try {
 
             if (MauiProgram.ActiveWorkout is { } workout)
-                await Db.SaveWorkoutAsync(workout);
+                await Database.SaveWorkoutAsync(workout);
         }
         catch (Exception ex) {
 

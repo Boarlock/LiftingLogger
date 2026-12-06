@@ -5,12 +5,34 @@ namespace Lifting.Data;
 
 public sealed class RecentWorkoutEntry(string name, DateTimeOffset offset, TimeSpan elapsed) {
     public string Name { get; init; } = name;
-    public string Date { get; init; } = offset.ToString("MMM dd, yyyy");
-    public string Elapsed { get; init; } = $"{elapsed.Hours}h {elapsed.Minutes}m";
+    public string DateTime { get; init; } = $"{offset.ToLocalTime().ToString("MMM dd, yyyy")} | {(int)elapsed.TotalHours}h {elapsed.Minutes}m";
 }
 public record struct MuscleCatalogDefinition(Muscle Muscle, float Contribution);
 
 public static class UserUtility {
+
+    // TEMPORARY: delete once real workouts exist
+    public static async Task SeedTestWorkoutsAsync() {
+
+        (string? Name, int DaysAgo, int Hour, int Minute, int Minutes)[] samples = [
+
+            ("Oldest (should not show)", 6, 7, 30, 45),
+            ("Pull Day", 4, 18, 15, 58),
+            (null, 2, 12, 5, 72),
+            ("Leg Day", 1, 21, 15, 95)];
+
+        foreach (var (name, daysAgo, hour, minute, minutes) in samples) {
+
+            var workout = new Workout {
+
+                StartedAt = new DateTimeOffset(DateTime.Today.AddDays(-daysAgo).AddHours(hour).AddMinutes(minute)),
+                Elapsed = TimeSpan.FromMinutes(minutes)
+            };
+
+            workout.Rename(name);
+            await Database.SaveWorkoutAsync(workout);
+        }
+    }
 
     public static async Task<List<RecentWorkoutEntry>> GetRecentWorkoutsAsync()
         => await Database.GetRecentWorkoutsAsync(3);
