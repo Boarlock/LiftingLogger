@@ -11,8 +11,8 @@ public record struct MuscleCatalogDefinition(Muscle Muscle, float Contribution);
 
 public static class UserUtility {
 
-    // TEMPORARY: delete once real workouts exist
-    public static async Task SeedTestWorkoutsAsync() {
+    // Seeder method, use once to populate the database with sample workouts for testing
+    /*public static async Task SeedTestWorkoutsAsync() {
 
         (string? Name, int DaysAgo, int Hour, int Minute, int Minutes)[] samples = [
 
@@ -32,7 +32,7 @@ public static class UserUtility {
             workout.Rename(name);
             await Database.SaveWorkoutAsync(workout);
         }
-    }
+    }*/
 
     public static async Task<List<RecentWorkoutEntry>> GetRecentWorkoutsAsync()
         => await Database.GetRecentWorkoutsAsync(3);

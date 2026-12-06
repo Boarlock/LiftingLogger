@@ -45,7 +45,6 @@ public partial class App : Application {
             CatalogRegistry.Initialize(defaultStream, userStream);
 
             await Database.InitializeAsync(AppPaths.Database);
-            await UserUtility.SeedTestWorkoutsAsync(); // TODO: Remove this line in production
             await _settingsService.InitializeAsync();
 
             window.Page = new AppShell();

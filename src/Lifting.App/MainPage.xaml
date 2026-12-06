@@ -38,10 +38,10 @@
                 <DataTemplate x:DataType="data:RecentWorkoutEntry">
                     <Grid ColumnDefinitions="2*,8*,*" HeightRequest="55" Margin="10,0,10,10" RowDefinitions="*,*">
                         <Border Background="#242a37" Grid.ColumnSpan="3" Grid.RowSpan="2" Stroke="#303745" StrokeShape="RoundRectangle 10" StrokeThickness="1" />
-                        <Image Grid.Column="0" Grid.RowSpan="2" Source="recentworkout_icon.png" />
-                        <Label Grid.Column="1" Grid.Row="0" VerticalOptions="Center" Text="{Binding Name}" FontFamily="SansSerif" FontSize="16" HorizontalTextAlignment="Start" TextColor="#f5f5f7" MaxLines="1" LineBreakMode="TailTruncation" />
-                        <Label Grid.Column="1" Grid.Row="1" VerticalOptions="Center" Text="{Binding DateTime}" FontFamily="SansSerif" FontSize="14" HorizontalTextAlignment="Start" TextColor="#8B949E" />
-                        <Label Grid.Column="2" Grid.RowSpan="2" VerticalOptions="Center" Text="&gt;" FontFamily="SansSerif" FontSize="18" FontAttributes="Bold" HorizontalTextAlignment="Center" TextColor="#8B949E" />
+                        <Image Grid.Column="0" Grid.RowSpan="2" Source="recentworkout_icon.png" Scale="0.8" />
+                        <Label Grid.Column="1" Grid.Row="0" VerticalOptions="End" Text="{Binding Name}" FontFamily="SansSerif" FontSize="16" HorizontalTextAlignment="Start" TextColor="#f5f5f7" MaxLines="1" LineBreakMode="TailTruncation" />
+                        <Label Grid.Column="1" Grid.Row="1" VerticalOptions="Start" Text="{Binding DateTime}" FontFamily="SansSerif" FontSize="14" HorizontalTextAlignment="Start" TextColor="#8B949E" />
+                        <Label Grid.Column="2" Grid.RowSpan="2" VerticalOptions="Center" Text="&gt;" FontFamily="SansSerif" FontSize="28" HorizontalTextAlignment="Center" TextColor="#8B949E" />
                     </Grid>
                 </DataTemplate>
             </BindableLayout.ItemTemplate>
