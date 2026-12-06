@@ -1,4 +1,3 @@
-using Lifting.Data;
 
 namespace Lifting.App;
 

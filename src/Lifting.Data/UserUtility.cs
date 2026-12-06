@@ -3,10 +3,20 @@ using System.Text.RegularExpressions;
 
 namespace Lifting.Data;
 
-public sealed class RecentWorkoutEntry(string name, DateTimeOffset offset, TimeSpan elapsed) {
-    public string Name { get; init; } = name;
-    public string DateTime { get; init; } = $"{offset.ToLocalTime().ToString("MMM dd, yyyy")} | {(int)elapsed.TotalHours}h {elapsed.Minutes}m";
+public sealed class RecentWorkoutEntry(Workout workout) {
+
+    public Workout Workout { get; init; } = workout;
+    public string Name { get; init; } = workout.CustomName ?? "Workout";
+    public string DateTime { get; init; } = $"{workout.StartedAt.ToLocalTime().ToString("MMM dd, yyyy")} | {(int)workout.Elapsed.TotalHours}h {workout.Elapsed.Minutes}m";
 }
+
+public sealed class RecentWorkoutsSummary(decimal totalVolume, decimal totalReps, int totalSets) {
+
+    public string TotalVolume { get; init; } = CalculationUtility.FromGrams(totalVolume, CoreContext.DefaultWeightUnit).ToString("F1") + " " + CoreContext.DefaultWeightUnit.Symbol();
+    public string TotalReps { get; init; } = CalculationUtility.FromGrams(totalReps, CoreContext.DefaultWeightUnit).ToString("F1") + " " + CoreContext.DefaultWeightUnit.Symbol();
+    public int TotalSets { get; init; } = totalSets;
+}
+
 public record struct MuscleCatalogDefinition(Muscle Muscle, float Contribution);
 
 public static class UserUtility {
@@ -34,8 +44,36 @@ public static class UserUtility {
         }
     }*/
 
-    public static async Task<List<RecentWorkoutEntry>> GetRecentWorkoutsAsync()
-        => await Database.GetRecentWorkoutsAsync(3);
+    public static RecentWorkoutsSummary GetRecentWorkoutsSummary(List<RecentWorkoutEntry> entries) {
+
+        decimal totalVolume = 0;
+        decimal totalReps = 0;
+        int totalSets = 0;
+
+        foreach (var entry in entries) {
+
+            foreach (var block in entry.Workout.Blocks) {
+
+                foreach (var set in block.Sets) {
+
+                    if (set.IsSided) {
+
+                        var volume = CalculationUtility.TotalVolume(set);
+                        totalVolume += (volume.Item1 + volume.Item2);
+                        totalReps += (set.Reps.Left + set.Reps.Right);
+                        totalSets++;
+                        continue;
+                    }
+
+                    totalVolume += CalculationUtility.TotalVolume(set).Item1;
+                    totalReps += set.Reps.Left;
+                    totalSets++;
+                }
+            }
+        }
+
+        return new RecentWorkoutsSummary(totalVolume, totalReps, totalSets);
+    }
 
     public static async Task AddToCatalog(
         string name,

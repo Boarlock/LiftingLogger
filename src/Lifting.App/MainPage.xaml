@@ -38,7 +38,7 @@
                 <DataTemplate x:DataType="data:RecentWorkoutEntry">
                     <Grid ColumnDefinitions="2*,8*,*" HeightRequest="55" Margin="10,0,10,10" RowDefinitions="*,*">
                         <Border Background="#242a37" Grid.ColumnSpan="3" Grid.RowSpan="2" Stroke="#303745" StrokeShape="RoundRectangle 10" StrokeThickness="1" />
-                        <Image Grid.Column="0" Grid.RowSpan="2" Source="recentworkout_icon.png" Scale="0.8" />
+                        <Image Grid.Column="0" Grid.RowSpan="2" Source="recentworkout_icon.png" Scale="0.7" />
                         <Label Grid.Column="1" Grid.Row="0" VerticalOptions="End" Text="{Binding Name}" FontFamily="SansSerif" FontSize="16" HorizontalTextAlignment="Start" TextColor="#f5f5f7" MaxLines="1" LineBreakMode="TailTruncation" />
                         <Label Grid.Column="1" Grid.Row="1" VerticalOptions="Start" Text="{Binding DateTime}" FontFamily="SansSerif" FontSize="14" HorizontalTextAlignment="Start" TextColor="#8B949E" />
                         <Label Grid.Column="2" Grid.RowSpan="2" VerticalOptions="Center" Text="&gt;" FontFamily="SansSerif" FontSize="28" HorizontalTextAlignment="Center" TextColor="#8B949E" />
@@ -52,6 +52,20 @@
                 </Grid>
             </BindableLayout.EmptyView>
         </VerticalStackLayout>
+        <Grid ColumnDefinitions="*,*,*" HeightRequest="70" Margin="10,0,10,10" RowDefinitions="2*,*,*" x:Name="SummaryGrid" x:DataType="data:RecentWorkoutsSummary">
+            <Border Background="#242a37" Grid.ColumnSpan="3" Grid.RowSpan="3" Stroke="#303745" StrokeShape="RoundRectangle 10" StrokeThickness="1" />
+            <Image Grid.Column="0" Grid.Row="0" Source="" />
+            <Label Grid.Column="0"  Grid.Row="1" VerticalOptions="Center" Text="{Binding TotalVolume}" FontFamily="SansSerif" FontSize="16" HorizontalTextAlignment="Center" TextColor="#f5f5f7" />
+            <Label Grid.Column="0"  Grid.Row="2" VerticalOptions="Center" Text="Total Volume" FontFamily="SansSerif" FontSize="14" HorizontalTextAlignment="Center" TextColor="#8B949E" />
+            <Label Grid.Column="0" Grid.RowSpan="3" VerticalOptions="End" Text="&#124;" FontFamily="Arial" FontSize="70" HorizontalTextAlignment="Center" TextColor="#8B949E" />
+            <Image Grid.Column="1" Grid.Row="0" Source="" />
+            <Label Grid.Column="1"  Grid.Row="1" VerticalOptions="Center" Text="{Binding TotalReps}" FontFamily="SansSerif" FontSize="16" HorizontalTextAlignment="Center" TextColor="#f5f5f7" />
+            <Label Grid.Column="1"  Grid.Row="2" VerticalOptions="Center" Text="Total Reps" FontFamily="SansSerif" FontSize="14" HorizontalTextAlignment="Center" TextColor="#8B949E" />
+            <Label Grid.Column="2" Grid.RowSpan="3" VerticalOptions="Start" Text="&#124;" FontFamily="Arial" FontSize="70" HorizontalTextAlignment="Center" TextColor="#8B949E" />
+            <Image Grid.Column="2" Grid.Row="0" Source="" />
+            <Label Grid.Column="2"  Grid.Row="1" VerticalOptions="Center" Text="{Binding TotalSets}" FontFamily="SansSerif" FontSize="16" HorizontalTextAlignment="Center" TextColor="#f5f5f7" />
+            <Label Grid.Column="2"  Grid.Row="2" VerticalOptions="Center" Text="Total Sets" FontFamily="SansSerif" FontSize="14" HorizontalTextAlignment="Center" TextColor="#8B949E" />
+        </Grid>
 
     </VerticalStackLayout>
 </ContentPage>

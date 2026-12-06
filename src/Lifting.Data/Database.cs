@@ -97,7 +97,10 @@ public static class Database {
 
         foreach (var row in rows) {
 
-            summaries.Add(new RecentWorkoutEntry(row.Name ?? "Workout", row.StartedAt, row.Elapsed));
+            var workout = await LoadWorkoutAsync(row.Id);
+
+            if (workout is not null)
+                summaries.Add(new RecentWorkoutEntry(workout));
         }
 
         return summaries;

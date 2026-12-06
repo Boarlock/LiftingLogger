@@ -1,6 +1,17 @@
 namespace Lifting.Core;
 
 public enum WeightUnit { Pounds = 0, Kilos } // Pounds can be default
+
+public static class WeightUnitExtensions {
+
+    public static string Symbol(this WeightUnit unit) => unit switch {
+
+        WeightUnit.Pounds => "lb",
+        WeightUnit.Kilos => "kg",
+        _ => throw new ArgumentOutOfRangeException(nameof(unit))
+    };
+}
+
 public enum LoadType { None = 0, Total, PerSide, Bodyweight, BodyweightSided }
 
 public enum MuscleGroup {
