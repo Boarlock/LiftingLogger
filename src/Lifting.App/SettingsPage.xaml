@@ -1,0 +1,12 @@
+<ContentPage Title="Settings"
+             BackgroundColor="#191f2a"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:data="clr-namespace:Lifting.Data;assembly=Lifting.Data"
+             x:Class="Lifting.App.SettingsPage">
+    
+    <VerticalStackLayout>
+        
+    </VerticalStackLayout>
+    
+</ContentPage>

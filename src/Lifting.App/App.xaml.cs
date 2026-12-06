@@ -5,15 +5,12 @@ namespace Lifting.App;
 public partial class App : Application {
 
     private readonly TickService _tickService;
-    private readonly SettingsService _settingsService;
 
     public App(
-        SettingsService settingsService,
         TickService tickService) {
 
         InitializeComponent();
         _tickService = tickService;
-        _settingsService = settingsService;
 
         AppDomain.CurrentDomain.UnhandledException += DatabaseExceptionHandler;
     }
@@ -45,7 +42,7 @@ public partial class App : Application {
             CatalogRegistry.Initialize(defaultStream, userStream);
 
             await Database.InitializeAsync(AppPaths.Database);
-            await _settingsService.InitializeAsync();
+            await SettingsService.InitializeAsync();
 
             window.Page = new AppShell();
         }

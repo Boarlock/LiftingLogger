@@ -3,11 +3,11 @@ using Lifting.Data;
 
 namespace Lifting.App;
 
-public sealed class SettingsService {
+public static class SettingsService {
 
-    public Settings Current { get; private set; } = new();
+    public static Settings Current { get; private set; } = new();
 
-    public async Task Update(Func<Settings, Settings> change) {
+    public static async Task Update(Func<Settings, Settings> change) {
 
         Settings updated = change(Current);
 
@@ -26,7 +26,7 @@ public sealed class SettingsService {
         await Database.SaveSettingsAsync(updated);
     }
 
-    public async Task InitializeAsync() {
+    public static async Task InitializeAsync() {
 
         Current = await Database.LoadSettingsAsync();
         CoreContext.ReloadContext(

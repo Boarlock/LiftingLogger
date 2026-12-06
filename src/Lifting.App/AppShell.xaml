@@ -1,11 +1,27 @@
-<Shell
-    x:Class="Lifting.App.AppShell"
-    xmlns:local="clr-namespace:Lifting.App"
-    Title="Lifting.App">
+<Shell x:Class="Lifting.App.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:local="clr-namespace:Lifting.App"
+       Shell.FlyoutBehavior="Disabled"
+       Shell.BackgroundColor="#191f2a"
+       Shell.ForegroundColor="#f5f5f7"
+       Shell.TabBarBackgroundColor="#161B22"
+       Shell.TabBarForegroundColor="#3e90f2"
+       Shell.TabBarUnselectedColor="#8B949E">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <Shell.TitleView>
+        <!-- Auto column: when the logo is hidden, its column collapses to nothing -->
+        <Grid x:Name="TopBar" x:DataType="local:ContextBar" ColumnDefinitions="Auto,*,48" Margin="10,0,0,0">
+            <Image Grid.Column="0" Source="dumbbell_logo.png" WidthRequest="34" Aspect="AspectFit" IsVisible="{Binding ShowLogo}" />
+            <Label Grid.Column="1" VerticalOptions="Center" Margin="10,0,0,0" Text="{Binding Title}" FontFamily="SansSerif" FontSize="20" FontAttributes="Bold" TextColor="#f5f5f7" />
+            <ImageButton Grid.Column="2" Padding="12" Source="gear_icon.png" Background="Transparent" Aspect="AspectFit" Clicked="OnSettingsClicked" />
+        </Grid>
+    </Shell.TitleView>
+
+    <TabBar>
+        <!-- Each tab needs its own page class. Start with Home and add the rest as you build them. -->
+        <ShellContent Title="Home" Icon="home_icon.png" Route="home" ContentTemplate="{DataTemplate local:MainPage}" />
+        <!-- <ShellContent Title="History" Icon="history_icon.png" Route="history" ContentTemplate="{DataTemplate local:HistoryPage}" /> -->
+    </TabBar>
 
 </Shell>

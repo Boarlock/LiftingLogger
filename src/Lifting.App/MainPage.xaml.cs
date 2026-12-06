@@ -11,7 +11,7 @@ public partial class MainPage : ContentPage {
 
     protected async override void OnAppearing() {
 
-        base.OnAppearing();
+        await Navigation.PopToRootAsync();
 
         var recentWorkouts = await Database.GetRecentWorkoutsAsync(3);
         WorkoutList.ClearValue(BindableLayout.ItemsSourceProperty);
