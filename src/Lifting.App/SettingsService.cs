@@ -7,6 +7,17 @@ public static class SettingsService {
 
     public static Settings Current { get; private set; } = new();
 
+    public static async Task InitializeAsync() {
+
+        Current = await Database.LoadSettingsAsync();
+        CoreContext.ReloadContext(
+            catalogs: CatalogRegistry.GetAll(),
+            defaultWeightUnit: Current.WeightUnit,
+            defaultRest: Current.DefaultRest,
+            bodyWeight: Current.BodyWeight,
+            AppPaths.UserCatalog);
+    }
+
     public static async Task Update(Func<Settings, Settings> change) {
 
         Settings updated = change(Current);
@@ -24,16 +35,5 @@ public static class SettingsService {
             AppPaths.UserCatalog);
 
         await Database.SaveSettingsAsync(updated);
-    }
-
-    public static async Task InitializeAsync() {
-
-        Current = await Database.LoadSettingsAsync();
-        CoreContext.ReloadContext(
-            catalogs: CatalogRegistry.GetAll(),
-            defaultWeightUnit: Current.WeightUnit,
-            defaultRest: Current.DefaultRest,
-            bodyWeight: Current.BodyWeight,
-            AppPaths.UserCatalog);
     }
 }

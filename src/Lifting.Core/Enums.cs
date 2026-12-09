@@ -13,6 +13,7 @@ public static class WeightUnitExtensions {
 }
 
 public enum LoadType { None = 0, Total, PerSide, Bodyweight, BodyweightSided }
+public enum SettingsDecision { Save, Discard, Cancel }
 
 public enum MuscleGroup {
 

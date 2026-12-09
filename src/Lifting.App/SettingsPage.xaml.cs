@@ -2,17 +2,51 @@ using Lifting.Core;
 
 namespace Lifting.App;
 
-public partial class SettingsPage : ContentView {
+public partial class SettingsPage : ContentPage {
 
-    public static bool SettingsSaved { get; private set; }
-    public static bool SettingsChanged { get; private set; }
+    private WeightUnit originalWeightUnit;
+    private TimeSpan originalDefaultRest;
+    private decimal originalBodyWeight;
 
-    public WeightUnit WeightUnit { get; init; } = WeightUnit.Pounds;
-    public TimeSpan DefaultRest { get; init; } = TimeSpan.FromSeconds(90);
-    public decimal BodyWeight { get; init; } = 62_006.0m;
+    public bool HasChanges =>
+        WeightUnit != originalWeightUnit ||
+        DefaultRest != originalDefaultRest ||
+        BodyWeight != originalBodyWeight;
+
+    public WeightUnit WeightUnit { get; private set; } = SettingsService.Current.WeightUnit;
+    public TimeSpan DefaultRest { get; private set; } = SettingsService.Current.DefaultRest;
+    public decimal BodyWeight { get; private set; } = SettingsService.Current.BodyWeight;
+
+    public bool IsPoundsSelected => WeightUnit == WeightUnit.Pounds;
+    public bool IsKilosSelected => WeightUnit == WeightUnit.Kilos;
 
     public SettingsPage() {
 
 		InitializeComponent();
-	}
+
+        BindingContext = this;
+    }
+
+    private void OnDefaultWeightClicked_lbs(object _, EventArgs __) {
+
+        WeightUnit = WeightUnit.Pounds;
+        OnPropertyChanged(nameof(IsPoundsSelected));
+        OnPropertyChanged(nameof(IsKilosSelected));
+    }
+
+    private void OnDefaultWeightClicked_kg(object _, EventArgs __) {
+
+        WeightUnit = WeightUnit.Kilos;
+        OnPropertyChanged(nameof(IsPoundsSelected));
+        OnPropertyChanged(nameof(IsKilosSelected));
+    }
+
+    protected async override void OnAppearing() {
+
+        base.OnAppearing();
+
+        originalWeightUnit = WeightUnit;
+        originalDefaultRest = DefaultRest;
+        originalBodyWeight = BodyWeight;
+    }
 }
